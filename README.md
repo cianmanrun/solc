@@ -41,3 +41,16 @@ Run `npm ci`, `npm test`, and `npm run build`. The build bundles src/workspace.j
 Run `python tests/browser.py` with Playwright and Chrome for injected-wallet rejection checks. Run `python tests/svm.py` in a separate environment with solders 0.29.0 for signed, isolated SOL and Token-2022 transfers. Local fixtures never authorize live trading. The browser tests may read live public prices.
 
 Review release health separately for public RPC, provider accounts, Classic uptime, and installed wallet services. A passing build does not establish mainnet settlement, independent custody, an external security audit or provider availability.
+
+## Live contract address
+
+The homepage reads identity.json from the solcove-live branch while the tab is visible. Publishing a new address does not rebuild Pages. The public script contains no write credential. Verify the full project mint independently before publishing. SOLC is a separate asset.
+
+Run the following from a trusted checkout with GitHub CLI authenticated to an account with write access to cianmanrun/solc.
+
+- Check the current value with `node scripts/publish-ca.mjs --check`.
+- Publish with `node scripts/publish-ca.mjs FULL_SOLCOVE_MINT`.
+- Clear to TBA with `node scripts/publish-ca.mjs --clear`.
+- Test propagation without changing the address with `node scripts/publish-ca.mjs --probe`.
+
+The publisher checks address formatting, rejects the SOLC market mint, uses the previous file SHA for concurrent write protection and verifies delivery independently. It does not establish mint ownership. After an update, check the live address in a browser. Network delays can affect propagation.

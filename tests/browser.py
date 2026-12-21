@@ -59,6 +59,17 @@ try:
    assert not errors,errors
    print('PASS',wallet,'connect, switch views, simulate, reject, account change')
    p.close()
+  for width,view,target in [(1440,'terminal','img'),(390,'vault','a.brand')]:
+   p=b.new_page(viewport={'width':width,'height':840},has_touch=width<760)
+   p.goto(base+'app.html?view='+view,wait_until='domcontentloaded')
+   brand=p.get_by_role('link',name='SOLCOVE home')
+   assert brand.get_attribute('href')=='./'
+   if width<760:brand.tap()
+   else:brand.locator(target).click()
+   p.wait_for_url(base,wait_until='domcontentloaded',timeout=9000)
+   p.locator('table.boards').wait_for(timeout=9000)
+   print('PASS home navigation',width,view)
+   p.close()
   b.close()
 finally:
  server.terminate();server.wait()

@@ -1,11 +1,14 @@
-// Public project links. Empty values keep the reserved X and CA controls inactive.
-const identity = { x: "", mint: "" };
-export const marketMint = "9Dhqtqn6CbMobNBcEZVDD6MUNJjsxdx4RNrtKWAUSoLC";
-const s={SOLC:{light:"#9be7bb"},SOL:{light:"#f9f4e6"},XMR:{light:"#aed5bd"},ZEC:{light:"#e9dcb8"}},h=[["terminal.html","Terminal"],["vault.html","Vault"],["exchange.html","Exchange"],["agent.html","Agent"],["network.html","Network"],["privacy.html","Security"],["download.html","Download"]],u={"guide.html":["Getting started","Beginner's guide"],"terminal.html":["Trading (public ledger)","Terminal"],"vault.html":["Treasury","Vault"],"exchange.html":["Treasury","Exchange"],"agent.html":["Treasury","Agent"],"network.html":["Infrastructure","Network"],"privacy.html":["Infrastructure","Security and threat model"],"download.html":["Infrastructure","Download and build"]},d=location.pathname.split("/").pop()||"index",l=d.endsWith(".html")?d:d+".html";function y(){return new Date().toLocaleString("en-US",{month:"long",day:"2-digit",year:"numeric",hour:"2-digit",minute:"2-digit",second:"2-digit"})}var g;(g=document.getElementById("hdr"))==null||g.insertAdjacentHTML("afterbegin",`<div id="header"><div class="in">
+import {watchIdentity,marketMint} from './identity.js';
+export {marketMint};
+const identity={x:""};
+const utcClock=new Intl.DateTimeFormat('en-US',{timeZone:'UTC',month:'long',day:'2-digit',year:'numeric',hour:'2-digit',minute:'2-digit',second:'2-digit',hourCycle:'h23'});
+function clockText(){return utcClock.format(new Date())+' UTC';}
+const s={SOLC:{light:"#9be7bb"},SOL:{light:"#f9f4e6"},XMR:{light:"#aed5bd"},ZEC:{light:"#e9dcb8"}},h=[["terminal.html","Terminal"],["vault.html","Vault"],["exchange.html","Exchange"],["agent.html","Agent"],["network.html","Network"],["privacy.html","Security"],["download.html","Download"]],u={"guide.html":["Getting started","Beginner's guide"],"terminal.html":["Trading (public ledger)","Terminal"],"vault.html":["Treasury","Vault"],"exchange.html":["Treasury","Exchange"],"agent.html":["Treasury","Agent"],"network.html":["Infrastructure","Network"],"privacy.html":["Infrastructure","Security and threat model"],"download.html":["Infrastructure","Download and build"]},d=location.pathname.split("/").pop()||"index",l=d.endsWith(".html")?d:d+".html";
+var g;(g=document.getElementById("hdr"))==null||g.insertAdjacentHTML("afterbegin",`<div id="header"><div class="in">
     <a class="logo" href="index.html"><img src="logo.png" alt="" width="58" height="58" />SOLCOVE<small>Trading and personal treasury for Solana Classic.</small></a>
     <div class="userbox">
       <div>Welcome, <b>Guest</b>. No login. <a href="app.html">Terminal</a> · <a href="download.html">Source code</a>.</div>
-      <div class="time" id="clock">${y()}</div>
+      <div class="time" id="clock">${clockText()}</div>
     </div>
   </div></div>
   <div id="tabs">
@@ -19,7 +22,7 @@ const s={SOLC:{light:"#9be7bb"},SOL:{light:"#f9f4e6"},XMR:{light:"#aed5bd"},ZEC:
   </div>
   <div id="news"><b>Markets · 24h:</b><span class="items" id="news-items">
     ${Object.keys(s).map(e=>`<span class="px"><b style="color:${s[e].light}">${e}</b> <span data-px="${e}">…</span> <span data-chg="${e}"></span></span>`).join("")}  </span></div>
-  <div class="nav"><a href="index.html">SOLCOVE</a>${u[l]?u[l].map(e=>`<span class="sep">»</span>${e}`).join(""):'<span class="sep">»</span>Index'}</div>`);setInterval(()=>{const e=document.getElementById("clock");e&&(e.textContent=y())},1e3);var f;(f=document.getElementById("ftr"))==null||f.insertAdjacentHTML("afterbegin",`<div id="footer">
+  <div class="nav"><a href="index.html">SOLCOVE</a>${u[l]?u[l].map(e=>`<span class="sep">»</span>${e}`).join(""):'<span class="sep">»</span>Index'}</div>`);setInterval(()=>{const e=document.getElementById("clock");e&&(e.textContent=clockText())},1e3);var f;(f=document.getElementById("ftr"))==null||f.insertAdjacentHTML("afterbegin",`<div id="footer">
     <span class="cols">
       <a href="guide.html">Beginner's guide</a><a href="terminal.html">Terminal</a><a href="vault.html">Vault</a><a href="exchange.html">Exchange</a><a href="agent.html">Agent</a><a href="network.html">Network</a><a href="privacy.html">Security</a><a href="download.html">Download</a>
     </span>
@@ -34,18 +37,7 @@ if (identity.x) {
   const badge = document.querySelector('[data-x-status]');
   if(badge) badge.replaceChildren(Object.assign(document.createElement('a'),{href:identity.x,textContent:'X · SOLCOVE'}));
 }
-const ca = document.querySelector('#ca');
-if (ca && identity.mint) {
-  const copy = document.querySelector('[data-copy]');
-  ca.textContent = identity.mint;
-  document.querySelector('[data-status]').textContent = 'Verify this full SOLCOVE mint before trading. SOLC is a separate asset.';
-  copy.disabled = false;
-  copy.onclick = async () => {
-    try { await navigator.clipboard.writeText(identity.mint); copy.textContent='Copied'; }
-    catch { getSelection().selectAllChildren(ca); copy.textContent='Select & copy'; }
-    setTimeout(()=>copy.textContent='Copy CA',1800);
-  };
-}
+watchIdentity();
 addEventListener('keydown', e=>{
   if(e.metaKey||e.ctrlKey||e.altKey||e.target.closest('textarea,input,select,[contenteditable]')) return;
   if(e.key==='0') location.href='index.html';
