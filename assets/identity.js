@@ -1,5 +1,18 @@
 // The publisher writes one file on a separate branch. The site only performs public reads.
-export const feed='https://cdn.jsdelivr.net/gh/cianmanrun/solc@solcove-live/identity.json';
+export const feed='https://api.github.com/repos/cianmanrun/solc/contents/identity.json?ref=solcove-live';
+export const signalURL='https://ntfy.sh/solcove-revision-97ab420fb2db4e949bd96e37';
+const backup='https://raw.githubusercontent.com/cianmanrun/solc/solcove-live/identity.json';
+export async function readIdentity(url=feed){
+  const primary=url===feed;
+  const res=await fetch(primary?url+'&t='+Date.now():url,{
+    headers:primary?{Accept:'application/vnd.github.raw+json'}:{},
+    cache:'no-store',credentials:'omit',referrerPolicy:'no-referrer',redirect:'error',signal:AbortSignal.timeout(7000)
+  });
+  if(!res.ok)throw Error('Address feed unavailable');
+  const data=await res.json();
+  if(!validFeed(data))throw Error('Invalid address feed');
+  return data;
+}
 export const marketMint='9Dhqtqn6CbMobNBcEZVDD6MUNJjsxdx4RNrtKWAUSoLC';
 export function validMint(value){
   if(typeof value!=='string'||value===marketMint||value==='1'.repeat(32)||!/^[1-9A-HJ-NP-Za-km-z]{32,44}$/.test(value))return false;
@@ -46,18 +59,18 @@ export function watchIdentity(){
     clearTimeout(feedback);
     feedback=setTimeout(()=>{copy.textContent='Copy CA'},1600);
   };
+  // The public event stream can only request a fresh GitHub read. It never supplies an address.
+  let stream, requested=false, lastSignal=-Infinity, retry, backoff=2000;
   async function poll(){
     clearTimeout(timer);
-    if(document.hidden||pending)return;
+    if(document.hidden)return;
+    if(pending){requested=true;return;}
     pending=true;
-    const start=performance.now();
     try{
-      const res=await fetch(feed,{
-        cache:'no-store',credentials:'omit',referrerPolicy:'no-referrer',redirect:'error',signal:AbortSignal.timeout(6000)
-      });
-      if(!res.ok)throw Error('Feed unavailable');
-      const data=await res.json();
-      if(!validFeed(data)||data.revision<revision)throw Error('Invalid or outdated address');
+      let data;
+      try{ data=await readIdentity(); }
+      catch{ data=await readIdentity(backup); }
+      if(data.revision<revision)throw Error('Outdated address');
       render(data);
       failures=0;
     }catch{
@@ -67,11 +80,47 @@ export function watchIdentity(){
       }
     }finally{
       pending=false;
-      if(!document.hidden)timer=setTimeout(poll,Math.max(200,Math.min(30000,1500*2**Math.min(failures,5))-(performance.now()-start)));
+      // Keep ordinary GitHub reads below its public hourly limit.
+      const delay=requested?300:failures?Math.min(90000,5000*2**Math.min(5,failures)):120000;
+      requested=false;
+      if(!document.hidden)timer=setTimeout(poll,delay);
     }
   }
-  document.addEventListener('visibilitychange',poll);
-  window.addEventListener('online',poll);
-  window.addEventListener('pageshow',poll);
-  poll();
+  function listen(){
+    if(document.hidden||stream||!window.EventSource)return;
+    const source=stream=new EventSource(signalURL+'/sse');
+    source.onmessage=e=>{
+      try{
+        const hint=JSON.parse(e.data);
+        if(hint.event!=='message'||!/^v[1-9][0-9]{0,14}$/.test(hint.message)||Number(hint.message.slice(1))<=revision)return;
+        if(performance.now()-lastSignal<3000)return;
+        lastSignal=performance.now();
+        poll();
+      }catch{}
+    };
+    source.onopen=()=>{
+      if(backoff>2000)poll();
+      backoff=2000;
+    };
+    source.onerror=()=>{
+      source.close();
+      if(stream!==source)return;
+      stream=undefined;
+      retry=setTimeout(listen,backoff);
+      backoff=Math.min(backoff*2,120000);
+    };
+  }
+  function stop(){
+    clearTimeout(timer);clearTimeout(retry);
+    stream?.close();stream=undefined;
+  }
+  function resume(){
+    if(document.hidden){stop();return;}
+    listen();poll();
+  }
+  document.addEventListener('visibilitychange',resume);
+  window.addEventListener('online',resume);
+  window.addEventListener('pagehide',stop);
+  window.addEventListener('pageshow',event=>{if(event.persisted)resume()});
+  resume();
 }

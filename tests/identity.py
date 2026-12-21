@@ -14,7 +14,9 @@ try:
    ctx=b.new_context(viewport={'width':width,'height':880},timezone_id=zone,permissions=['clipboard-read','clipboard-write'])
    p=ctx.new_page()
    feed=dict(schema=1,revision=1,mint='')
-   p.route('https://cdn.jsdelivr.net/gh/cianmanrun/solc@solcove-live/*',lambda r:r.fulfill(json=feed,headers={'Access-Control-Allow-Origin':'*'}))
+   p.route('https://api.github.com/repos/cianmanrun/solc/contents/identity.json*',lambda r:r.fulfill(json=feed,headers={'Access-Control-Allow-Origin':'*'}))
+   p.add_init_script("""window.EventSource=class{constructor(){window.feedEvents=this}close(){}};
+    window.hint=n=>window.feedEvents.onmessage({data:JSON.stringify({event:'message',message:'v'+n})});""")
    p.goto(base,wait_until='domcontentloaded')
    ca=p.locator('#ca')
    copy=p.locator('[data-copy]')
@@ -23,12 +25,15 @@ try:
    dt=datetime.datetime.strptime(p.locator('#clock').inner_text(),'%B %d, %Y at %H:%M:%S UTC').replace(tzinfo=datetime.timezone.utc)
    assert abs(dt.timestamp()-time.time())<3
    feed.update(revision=2,mint='So11111111111111111111111111111111111111112')
+   p.evaluate('hint(2)')
    expect(ca).to_have_text(feed['mint'])
    expect(ca).to_be_visible()
    copy.click()
    assert p.evaluate('navigator.clipboard.readText()')==feed['mint']
    assert p.evaluate('document.documentElement.scrollWidth<=innerWidth')
+   p.wait_for_timeout(3100)
    feed.update(revision=3,mint='')
+   p.evaluate('hint(3)')
    expect(ca).to_have_text('TBA')
    expect(copy).to_be_disabled()
    print('PASS',width,zone,'UTC and TBA / mint / copy / clear without refresh')

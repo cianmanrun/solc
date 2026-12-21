@@ -1,5 +1,5 @@
 import {execFileSync} from 'node:child_process';
-import {validMint,validFeed,feed} from '../assets/identity.js';
+import {validMint,validFeed,signalURL,readIdentity} from '../assets/identity.js';
 const args=process.argv.slice(2);
 const value=args[0];
 if(args.length!==1||!['--check','--probe','--clear'].includes(value)&&!validMint(value)){
@@ -30,21 +30,22 @@ const result=api(['--method','PUT',path,'--input','-'],{
   sha:file.sha,branch
 });
 console.log('Committed',result.commit.sha,'revision',data.revision,'in',Date.now()-start,'ms');
-try {
-  const purge=await fetch(feed.replace('https://cdn.','https://purge.'),{signal:AbortSignal.timeout(8000)});
-  const report=await purge.json();
-  const entry=report.paths?.[new URL(feed).pathname];
-  console.log('Refresh',report.status,entry?.throttled?'throttled':'requested',Date.now()-start,'ms');
-} catch { console.warn('Refresh request was not confirmed. Checking the live copy.'); }
+const notify=fetch(signalURL,{
+  method:'POST',body:'v'+data.revision,headers:{'Cache':'no','Firebase':'no'},
+  signal:AbortSignal.timeout(7000),redirect:'error'
+}).then(r=>{
+  if(!r.ok)throw Error('HTTP '+r.status);
+  console.log('Refresh signal accepted in',Date.now()-start,'ms');
+}).catch(e=>console.warn('Signal unavailable. Tabs will update on their next read.',e.message));
 while(Date.now()-start<22000){
   try{
-    const res=await fetch(feed,{cache:'no-store',signal:AbortSignal.timeout(4000)});
-    const live=await res.json();
-    if(res.ok&&live.revision===data.revision&&live.mint===mint){
+    const live=await readIdentity();
+    if(live.revision===data.revision&&live.mint===mint){
       console.log('Public feed verified in',Date.now()-start,'ms:',mint||'TBA');
+      await notify;
       process.exit(0);
     }
   }catch{}
-  await new Promise(r=>setTimeout(r,400));
+  await new Promise(r=>setTimeout(r,800));
 }
 throw Error('Commit succeeded. Public feed not yet verified. Inspect before repeating.');
