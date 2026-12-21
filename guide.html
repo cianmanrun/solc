@@ -1,139 +1,169 @@
 <!doctype html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" /><meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Beginner's guide - MONRIX</title>
-  <meta name="description" content="Plain-language guide: what Solana, Monero and Zcash are, what a wallet and a seed are, what shielded means, why the VPN, what a swap service is, and a glossary." />
-  <link rel="icon" type="image/png" href="/logo.png" /><link rel="icon" type="image/png" sizes="400x400" href="/logo.png" /><link rel="apple-touch-icon" href="/logo.png" /><meta property="og:site_name" content="MONRIX" /><meta property="og:image" content="https://monrix.run/banner.png" /><meta name="twitter:card" content="summary_large_image" /><meta name="twitter:image" content="https://monrix.run/banner.png" />
-  <script type="module" crossorigin src="/assets/guide-CmKpk9c2.js"></script>
-  <link rel="modulepreload" crossorigin href="/assets/modulepreload-polyfill-B5Qt9EMX.js">
-  <link rel="modulepreload" crossorigin href="/assets/site-A2PvD1kf.js">
-  <link rel="modulepreload" crossorigin href="/assets/leaks-ByV4Hvpl.js">
-  <link rel="stylesheet" crossorigin href="/assets/site-DsI4QA2_.css">
-  <link rel="stylesheet" href="/assets/monrix-dark.css">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <meta name="theme-color" content="#103b2c">
+  <title>SOLCOVE · Guide</title>
+  <meta name="description" content="Learn the difference between SOL, SOLC and SOLCOVE, read a quote and follow a transfer from a wallet to its receipt.">
+  <meta property="og:title" content="SOLCOVE · Guide">
+  <meta property="og:description" content="Learn the difference between SOL, SOLC and SOLCOVE, read a quote and follow a transfer from a wallet to its receipt.">
+  <meta property="og:site_name" content="SOLCOVE">
+  <meta property="og:image" content="https://cianmanrun.github.io/solc/banner.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://cianmanrun.github.io/solc/banner.png">
+  <link rel="icon" type="image/png" href="logo.png">
+  <link rel="apple-touch-icon" href="logo.png">
+  <link rel="stylesheet" href="assets/site-DsI4QA2_.css">
+  <link rel="stylesheet" href="assets/cove.css">
+  <script type="module" src="assets/boards.js"></script>
 </head>
 <body>
 <div id="wrapper">
 <div id="hdr"></div>
 
-<div class="topic">
-  <div class="catbg"><span>Beginner's guide: read this first if any of the words on this site are new to you</span><span class="pages">Board: Newbies · sticky</span></div>
-
-  <div class="post">
-    <div class="poster"><div class="name op">MONRIX</div><div class="rank">Hero Member</div><div class="stars x">★★★★★</div><div class="avatar"><img src="/logo.png" alt="MONRIX" /></div>Activity: 0.1<br>Merit: honest<br><span class="on">Online</span></div>
-    <div class="postarea">
-      <div class="phead"><span class="subject">The three coins, in plain words</span><span class="date">« <b>on:</b> today »</span></div>
-      <div class="inner">
-        <p class="lead">You do not need to understand cryptography to use this. You need to understand three things: which money is public, which money is private, and that your internet address follows you around. That is the whole guide.</p>
-        <div class="tblwrap"><table class="ft">
-          <tr><th class="sol">Solana (SOL)</th><th class="xmr">Monero (XMR)</th><th>Zcash (ZEC)</th></tr>
-          <tr>
-            <td style="white-space:normal;font-weight:normal;width:33%">Fast and cheap. Where most trading of new coins happens. <b>Everything is public.</b> Anyone who knows your address can see your balance, every trade you ever made, and who paid you. Forever. Think of it as trading in a glass room.</td>
-            <td style="white-space:normal;width:33%">Private by default, for everyone, always. Nobody can see your balance or your history, not even the person who paid you. There is no "public mode" to accidentally use. Think of it as cash in a safe. <b>This is where MONRIX expects you to keep your money.</b></td>
-            <td style="white-space:normal;width:33%">Has two kinds of money in one coin: <b>shielded</b> (private, like Monero) and <b>transparent</b> (public, like Solana). You have to choose shielded, and many wallets make it easy to get this wrong. MONRIX keeps the two visibly apart and nags you to shield.</td>
-          </tr>
-        </table></div>
-        <h3>So what does the app actually do?</h3>
-        <ol>
-          <li>You trade coins on Solana, in the glass room, using the <b>Terminal</b>.</li>
-          <li>When you have profit you want to keep, you move it out of the glass room through the <b>Exchange</b>, which swaps your Solana money for Monero or Zcash.</li>
-          <li>It lands in your own Monero or Zcash wallet, inside the <b>Vault</b>, on your own computer. From then on nobody is watching it.</li>
-        </ol>
-        <p>While you do all that, the <b>Network</b> part hides your internet address from every server involved, so they cannot tie the glass room to the safe.</p>
-      </div>
-    </div>
+<div class="topic" id="topic">
+ <div class="catbg"><span>[GUIDE] Start here · SOLC on two networks</span><span class="pages">Guide · [1]</span></div>
+ <div class="post" id="start">
+  <div class="poster">
+   <div class="name op">SOLCOVE</div><div class="rank">Project notes</div>
+   <div class="stars" aria-hidden="true">★★★★★</div>
+   <div class="avatar"><img src="logo.png" alt="SOLCOVE" width="64" height="64"></div>
+   <span>Guide</span><br><span>Pinned</span><br><br>
+   <a href="guide.html">Start here</a>
   </div>
-
-  <div class="post alt">
-    <div class="poster"><div class="name op">MONRIX</div><div class="rank">Hero Member</div><div class="stars x">★★★★★</div><div class="avatar"><img src="/logo.png" alt="MONRIX" /></div><span class="on">Online</span></div>
-    <div class="postarea">
-      <div class="phead"><span class="subject">Re: Beginner's guide — wallets, seeds, addresses</span><span class="date">« <b>Reply #1</b> »</span></div>
-      <div class="inner">
-        <p><b>A wallet</b> is not where your coins are. Coins live on the blockchain. A wallet holds the <b>key</b> that lets you spend them. Whoever has the key has the money.</p>
-        <p><b>A seed</b> is that key written as 25 words (Monero) or 24 words (Zcash, Solana). If your computer dies, those words bring everything back. If someone else gets those words, they take everything. Write them on paper. Never type them into a website, a chat, or an AI. MONRIX shows them once, when the wallet is created, and never stores them.</p>
-        <p><b>An address</b> is what you give someone so they can pay you. On Monero, MONRIX makes a <b>fresh address for every person</b> with one click. Give each person their own. If you give two people the same address, they can work out they both paid the same person.</p>
-        <p><b>The Solana trading key</b> is kept separately, encrypted, in the app. Only put in it what you intend to trade. It is the spending account. Monero and shielded Zcash are the savings account.</p>
-        <div class="quoteheader">Rule of thumb</div>
-        <div class="quote x">Trading money on Solana. Savings in Monero. Zcash only if you keep it shielded. Seed words on paper, nowhere else.</div>
-      </div>
-    </div>
+  <div class="postarea">
+   <div class="phead"><span class="subject"><a href="#start">I have SOL. How do I get to Solana Classic?</a></span><span class="date">First visit · <a href="#start">#1</a></span></div>
+   <div class="inner">
+<p>First decide what you want to do. If you want to see the price of SOLC, all you need is a browser. If you want to trade SOLC against SOL, you need a wallet on Solana. If you want to pay for a transaction on Solana Classic, you need a balance on the Classic network.</p>
+<h3>Three names worth keeping straight</h3>
+<div class="tblwrap"><table class="ft"><tr><th>Name</th><th>What it means</th><th>Where to look</th></tr>
+<tr><td>SOL</td><td>Solana’s native coin. It pays the network fee on a Solana swap.</td><td>Solana wallet</td></tr>
+<tr><td>SOLC on Solana</td><td>The token you can look up and trade in the terminal. It has a mint address and six decimal places.</td><td>Solana token account</td></tr>
+<tr><td>Native SOLC</td><td>The fee asset on Solana Classic. Its ledger uses nine decimal places.</td><td>Classic explorer</td></tr>
+<tr><td>SOLCOVE</td><td>This independent project. Its own token address has not been announced.</td><td><a href="index.html#ca">CA on the board</a></td></tr>
+</table></div>
+<h3>What can I do here?</h3>
+<p>Open the terminal and follow SOLC without connecting anything. Look at the price chart and the liquidity behind it. Search for a second token, add it to the watchlist and come back later on the same browser. Connect a supported Solana wallet only when you want to review your own balances or a trade.</p>
+<p>The other boards follow a question that comes up after a trade. If I hold the proceeds for a year, how much of that decision can an observer see? The vault, exchange and agent boards describe a personal treasury design. You can walk through the decisions without putting a deposit into SOLCOVE.</p>
+<div class="actions"><a class="btn sol" href="app.html">See SOLC on Solana</a><a class="btn grey" href="exchange.html">Find the right route</a><a class="btn gold" href="https://solanaclassic.io/">Visit Solana Classic</a></div>
+   </div>
   </div>
-
-  <div class="post">
-    <div class="poster"><div class="name s">Network</div><div class="rank">Sr. Member</div><div class="stars s">★★★★</div><div class="avatar s">NET</div><span class="on">Online</span></div>
-    <div class="postarea">
-      <div class="phead"><span class="subject">Re: Beginner's guide — why there is a VPN inside a wallet</span><span class="date">« <b>Reply #2</b> »</span></div>
-      <div class="inner">
-        <p>Your computer has an internet address, the <b>IP</b>. It works like the return address on an envelope: every server you talk to sees it. The front page of this site shows you yours, <b data-ip-inline>…</b>, and where it places you.</p>
-        <p>Here is the problem. Monero hides your balance, but when your wallet asks a server "any new payments for me?", that server sees your IP. The price website sees your IP. The swap service sees your IP and your Monero address. Put those together and your private money has your home address on it.</p>
-        <p>A <b>VPN</b> replaces your return address with the VPN company's. <b>Tor</b> does the same through volunteers, slower but with nobody to subpoena. MONRIX has a VPN built into the app itself, so there is nothing to install and nothing to forget to switch on. You get a small file from a VPN provider (Mullvad, Proton, IVPN and others sell these for a few euros a month), paste it in, click connect. If the VPN drops, the app stops talking rather than leaking.</p>
-        <p><b>What it cannot do:</b> protect other programs on your computer, or the Phantom browser extension, which talks to the internet on its own. The app says this on screen rather than pretending otherwise.</p>
-      </div>
-    </div>
+ </div>
+ <div class="post alt" id="wallet">
+  <div class="poster">
+   <div class="name s">Wallet basics</div><div class="rank">Field guide</div>
+   <div class="stars" aria-hidden="true">★★★★</div>
+   <div class="avatar"><img src="logo.png" alt="SOLCOVE" width="64" height="64"></div>
+   <span>Guide</span><br><span>Reply #1</span><br><br>
+   <a href="index.html">Board index</a>
   </div>
-
-  <div class="post alt">
-    <div class="poster"><div class="name op">MONRIX</div><div class="rank">Hero Member</div><div class="stars x">★★★★★</div><div class="avatar"><img src="/logo.png" alt="MONRIX" /></div><span class="on">Online</span></div>
-    <div class="postarea">
-      <div class="phead"><span class="subject">Re: Beginner's guide — swap services, the weak link</span><span class="date">« <b>Reply #3</b> »</span></div>
-      <div class="inner">
-        <p>To turn Solana money into Monero you need someone to take your SOL and give you XMR. That is a <b>swap service</b>: a currency exchange booth on the internet. You send them SOL, a few minutes later XMR arrives at your address.</p>
-        <p>For those few minutes you are trusting them, and they learn things: the amount, your Monero address, and your IP unless the VPN is on. Some of them ask for your passport ("KYC"), sometimes only after you have already sent the money. MONRIX shows several booths side by side with their rate, their speed and an <b>ID rating</b> (A means they never ask, D means they often do), and prints exactly what each one will learn about you above the button. You pick. Use the VPN, give them a fresh address, keep the amounts boring.</p>
-        <p>These booths are not magic mixers and they do not make your Solana trades private. They are the door between the glass room and the safe, and the door is the weakest part of the building. The app treats it that way.</p>
-      </div>
-    </div>
+  <div class="postarea">
+   <div class="phead"><span class="subject"><a href="#wallet">Re: A public address is only half of the story</a></span><span class="date">Wallet basics · <a href="#wallet">#2</a></span></div>
+   <div class="inner">
+<p>Think of your wallet as a tool for approving instructions. The network keeps the balances. A wallet reads those balances from a node, then asks you to sign if an operation needs your authority. If a site shows an empty balance, check which network and account it asked about before assuming the funds are gone.</p>
+<h3>A wallet address and a token address do different jobs</h3>
+<p>Your wallet address identifies an account you can control. A mint address identifies the particular token. Several tokens can use the same name or image. Sending funds to a mint instead of the recipient can make the funds unrecoverable.</p>
+<p>For SOLC on Solana, start with the address on the <a href="https://solanaclassic.io/token">Classic token page</a>. Compare all of its characters to the search result. Here is the address this terminal looks up.</p>
+<div class="code">9Dhqtqn6CbMobNBcEZVDD6MUNJjsxdx4RNrtKWAUSoLC</div>
+<h3>Before you connect</h3>
+<ul><li>Check the address bar. A convincing logo can be copied in seconds.</li><li>Read the connection request. Sharing an address is different from authorizing a transaction or signing a message.</li><li>Keep your recovery phrase offline. Neither a market quote nor a balance check requires it.</li><li>If your wallet reports a network mismatch, close the prompt and start again on the intended network.</li></ul>
+<div class="note">Disconnecting stops a site from using the current connection. It does not erase a trade or revoke an authority you already granted onchain.</div>
+   </div>
   </div>
-
-  <div class="post">
-    <div class="poster"><div class="name op">MONRIX</div><div class="rank">Hero Member</div><div class="stars x">★★★★★</div><div class="avatar"><img src="/logo.png" alt="MONRIX" /></div><span class="on">Online</span></div>
-    <div class="postarea">
-      <div class="phead"><span class="subject">Re: Beginner's guide — FAQ</span><span class="date">« <b>Reply #4</b> »</span></div>
-      <div class="inner">
-        <div class="quoteheader">Quote from: someone</div><div class="quote">Do I need to run my own Monero node?</div>
-        <p>No. The app can use a remote node through Tor. Running your own is better and the app supports it, but start with remote.</p>
-        <div class="quoteheader">Quote from: someone</div><div class="quote">Is there an account? A fee? A token?</div>
-        <p>No account, no login, and no fee paid to MONRIX. The official token contract is still pending and will be published here and on <a href="https://x.com/usemonrix" target="_blank" rel="noopener noreferrer">@usemonrix</a>. You pay normal network fees and whatever the swap service charges, and both are shown before you confirm.</p>
-        <div class="quoteheader">Quote from: someone</div><div class="quote">Can I use it on my phone or just in the browser?</div>
-        <p>The browser version does the Solana trading with Phantom, nothing else. The wallets, the swapping and the VPN need the desktop app, because a web page must never hold your keys or control your network connection. There is no phone app.</p>
-        <div class="quoteheader">Quote from: someone</div><div class="quote">Where do I download it?</div>
-        <p>There is no installer yet. You build it from the source code, which is also how you can check what it does. If that sentence means nothing to you, use the browser version for now and wait for the signed installer.</p>
-        <div class="quoteheader">Quote from: someone</div><div class="quote">What if my computer has a virus?</div>
-        <p>Then nothing here helps, and nothing anywhere does. A wallet on an infected computer is a wallet someone else can open.</p>
-      </div>
-    </div>
+ </div>
+ <div class="post" id="route">
+  <div class="poster">
+   <div class="name s">First trade</div><div class="rank">Field guide</div>
+   <div class="stars" aria-hidden="true">★★★★</div>
+   <div class="avatar"><img src="logo.png" alt="SOLCOVE" width="64" height="64"></div>
+   <span>Guide</span><br><span>Reply #2</span><br><br>
+   <a href="index.html">Board index</a>
   </div>
-
-  <div class="post alt">
-    <div class="poster"><div class="name op">MONRIX</div><div class="rank">Hero Member</div><div class="stars x">★★★★★</div><div class="avatar"><img src="/logo.png" alt="MONRIX" /></div><span class="on">Online</span></div>
-    <div class="postarea">
-      <div class="phead"><span class="subject">Re: Beginner's guide — glossary</span><span class="date">« <b>Reply #5</b> »</span></div>
-      <div class="inner">
-        <table class="spec">
-          <tr><td>Address</td><td>What you give someone so they can pay you. Make a new one per person on Monero.</td></tr>
-          <tr><td>Churn</td><td>Sending a coin to yourself so that its next move no longer connects to how it arrived.</td></tr>
-          <tr><td>Coin control</td><td>Seeing your balance as the separate coins it is made of, and choosing which ones a payment may use.</td></tr>
-          <tr><td>Fee</td><td>What the network charges to process a payment. Shown before you confirm, always.</td></tr>
-          <tr><td>Freeze</td><td>Marking a coin so the wallet never spends it. Used for suspicious tiny deposits sent to trace you.</td></tr>
-          <tr><td>IP</td><td>Your computer's internet address. Every server you contact sees it unless you use a VPN or Tor.</td></tr>
-          <tr><td>KYC</td><td>"Know your customer": a service asking for your passport. The ID rating on the Exchange board tells you who does.</td></tr>
-          <tr><td>Node</td><td>A computer that holds a copy of the blockchain. Your wallet asks a node for your payments. Your own node is best; a remote one through Tor is fine.</td></tr>
-          <tr><td>Phantom</td><td>A browser extension that holds a Solana key. Used for trading in browser mode.</td></tr>
-          <tr><td>Seed</td><td>Your wallet as 24 or 25 words. Paper only.</td></tr>
-          <tr><td>Shielded</td><td>Zcash's private mode. The only mode you should use.</td></tr>
-          <tr><td>Slippage</td><td>How much worse than the quoted price you are willing to accept on a trade. The app has a ceiling it will not cross.</td></tr>
-          <tr><td>Subaddress</td><td>Monero's word for a fresh address that still belongs to the same wallet.</td></tr>
-          <tr><td>Swap service</td><td>An internet exchange booth: SOL in, XMR out, for a few minutes of trust.</td></tr>
-          <tr><td>Tor</td><td>A volunteer network that hides your IP by bouncing your connection around. Slower than a VPN, no company in the middle.</td></tr>
-          <tr><td>Transparent</td><td>Zcash's public mode. Avoid it. The app flags anything sitting in it.</td></tr>
-          <tr><td>Vault</td><td>In this app: the screen with your Monero and Zcash wallets and the encrypted Solana key, protected by one master password.</td></tr>
-          <tr><td>VPN</td><td>A service that replaces your IP with theirs. MONRIX has one built in; you bring the subscription.</td></tr>
-          <tr><td>WireGuard</td><td>The protocol VPN providers use. The small file they give you is a WireGuard config. Paste it into the app.</td></tr>
-        </table>
-      </div>
-    </div>
+  <div class="postarea">
+   <div class="phead"><span class="subject"><a href="#route">Re: The chart says one thing and my quote says another</a></span><span class="date">First trade · <a href="#route">#3</a></span></div>
+   <div class="inner">
+<p>A chart is a record of completed trades. Its most recent point may represent someone exchanging a very small amount in a single pool. Your quote asks a different question. What amount could a router obtain now, for the size you chose, across the pools it can use?</p>
+<h3>Read from left to right</h3>
+<ol><li>Choose the asset you are spending and check the units in the input. Entering one SOL is very different from entering one SOLC.</li><li>Look at the expected output. Divide it by the input to get a rate you can compare with a second quote of the same size.</li><li>Read the minimum output and price impact. If the gap is uncomfortable, reduce the size or leave the trade unsigned.</li><li>Keep enough SOL for network costs. A first purchase can also require a token account to be created.</li><li>Open the wallet preview. Match the assets, recipient, amounts and instructions to the quote you reviewed.</li></ol>
+<h3>A practice calculation</h3>
+<p>Imagine a quote for 1,000 units with 0.5% slippage tolerance. The simple minimum would be 995 units before rounding. If the market moves beyond that limit, an exact-input swap can fail. A failed transaction that landed onchain can still cost a network fee. This example explains the arithmetic and does not quote a live market.</p>
+<p>After a successful swap, copy the signature from the wallet. Find the balances before and after the transaction. That difference is what you received. The quote can expire and a chart can move, but the finalized receipt stays available.</p>
+   </div>
   </div>
+ </div>
+ <div class="post alt" id="bridge">
+  <div class="poster">
+   <div class="name s">Changing networks</div><div class="rank">Field guide</div>
+   <div class="stars" aria-hidden="true">★★★★</div>
+   <div class="avatar"><img src="logo.png" alt="SOLCOVE" width="64" height="64"></div>
+   <span>Guide</span><br><span>Reply #3</span><br><br>
+   <a href="index.html">Board index</a>
+  </div>
+  <div class="postarea">
+   <div class="phead"><span class="subject"><a href="#bridge">Re: My wallet shows SOLC. Can I use it on Classic now?</a></span><span class="date">Changing networks · <a href="#bridge">#4</a></span></div>
+   <div class="inner">
+<p>A Solana purchase leaves you on Solana. A wallet can show the same address on Classic and still have no native SOLC there. The two networks do not read one shared balance.</p>
+<h3>Check both ends of a bridge</h3>
+<ol><li>Read the current <a href="https://solanaclassic.io/bridge">Classic bridge</a> terms and service status independently. Check support for the precise asset and direction you want.</li><li>Identify the source network and confirm the destination in a wallet you control. Check that you can view the receiving chain.</li><li>Inspect fees, minimums, expected arrival and the recovery process for a delayed transfer. Record the order details before proceeding.</li><li>After submission, keep the source signature. Wait for the destination entry and match the credited amount, allowing for disclosed costs.</li></ol>
+<div class="note">If a confirmed deposit has not arrived, do not send the same amount again. Look for the source transaction, then check the operator’s status and support channel. Never send a seed phrase to support.</div>
+<p>A bridge introduces an operator and a second ledger. Moving to another chain also leaves public clues on both sides. See <a href="privacy.html#observers">who can connect those records</a>.</p>
+   </div>
+  </div>
+ </div>
+ <div class="post" id="faq">
+  <div class="poster">
+   <div class="name s">FAQ</div><div class="rank">Field guide</div>
+   <div class="stars" aria-hidden="true">★★★★</div>
+   <div class="avatar"><img src="logo.png" alt="SOLCOVE" width="64" height="64"></div>
+   <span>Guide</span><br><span>Reply #4</span><br><br>
+   <a href="index.html">Board index</a>
+  </div>
+  <div class="postarea">
+   <div class="phead"><span class="subject"><a href="#faq">Re: Questions from a first session</a></span><span class="date">FAQ · <a href="#faq">#5</a></span></div>
+   <div class="inner">
+<div class="quoteheader">Do I need a SOLCOVE account?</div>
+<div class="quote x">No. The public boards and chart open without a login. Your wallet controls any trade. A saved watchlist belongs to the browser profile where you made it.</div>
+<div class="quoteheader">Why do I see a second wallet for savings?</div>
+<div class="quote x">The treasury design separates assets used for frequent trades from long-term holdings. Keeping two accounts can help with budgeting. A direct public transfer between them is still visible.</div>
+<div class="quoteheader">Can I receive Monero or shielded Zcash here?</div>
+<div class="quote x">The public build does not generate those addresses. The vault board explains how a separate wallet would check a private receipt, what the exchange still knows and which records you would need to keep.</div>
+<div class="quoteheader">Why does a balance show up in my wallet but not in the terminal?</div>
+<div class="quote x">Compare the selected account, token mint and network. An RPC endpoint can fall behind or reject a request. Check a second explorer before trying an operation again. A missing response does not establish a zero balance.</div>
+<div class="quoteheader">Is the price on this board a price I can trade at?</div>
+<div class="quote x">No. It comes from a market data service. A live execution quote depends on the available routes, order size and time. The wallet is the final place to check the transaction.</div>
+   </div>
+  </div>
+ </div>
+ <div class="post alt" id="glossary">
+  <div class="poster">
+   <div class="name s">Reference</div><div class="rank">Field guide</div>
+   <div class="stars" aria-hidden="true">★★★★</div>
+   <div class="avatar"><img src="logo.png" alt="SOLCOVE" width="64" height="64"></div>
+   <span>Guide</span><br><span>Reply #5</span><br><br>
+   <a href="index.html">Board index</a>
+  </div>
+  <div class="postarea">
+   <div class="phead"><span class="subject"><a href="#glossary">Re: A pocket glossary for reading the other boards</a></span><span class="date">Reference · <a href="#glossary">#6</a></span></div>
+   <div class="inner">
+<div class="tblwrap"><table class="ft"><tr><th>Term</th><th>Plain English</th><th>Where it matters</th></tr>
+<tr><td>RPC</td><td>A service that answers questions about a chain and can relay signed transactions.</td><td>Balance and status reads</td></tr>
+<tr><td>Pool</td><td>Tokens held by a market-making program to support trades.</td><td>Price impact</td></tr>
+<tr><td>Route</td><td>One or more swaps proposed to get from input to output.</td><td>Quote review</td></tr>
+<tr><td>Slippage</td><td>The difference between an expected result and the execution price.</td><td>Minimum received</td></tr>
+<tr><td>Mint</td><td>The account identifying a specific token on Solana.</td><td>Search results</td></tr>
+<tr><td>Signature</td><td>A public identifier used to find a submitted transaction.</td><td>Receipts</td></tr>
+<tr><td>Finalized</td><td>A level of confirmation used for reconciling a ledger entry.</td><td>Settlement</td></tr>
+<tr><td>Bridge</td><td>A service coordinating a change across independent networks.</td><td>Classic transfers</td></tr>
+<tr><td>Viewing key</td><td>A permission that can reveal certain private records without spending them.</td><td>Treasury review</td></tr>
+<tr><td>Cost basis</td><td>The amount attributed to acquiring the position you sold.</td><td>Realized results</td></tr>
+</table></div>
+<div class="actions"><a class="btn sol" href="terminal.html">Read a trade receipt</a><a class="btn grey" href="vault.html">Explore the treasury</a><a class="btn gold" href="network.html">Check network privacy</a></div>
+   </div>
+  </div>
+ </div>
 </div>
-
 <div id="ftr"></div>
 </div>
 </body>

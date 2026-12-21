@@ -1,132 +1,144 @@
 <!doctype html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" /><meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Security and threat model - MONRIX</title>
-  <meta name="description" content="What MONRIX protects against, what it does not, who can observe what, Monero versus Zcash, and where data lives on disk." />
-  <link rel="icon" type="image/png" href="/logo.png" /><link rel="icon" type="image/png" sizes="400x400" href="/logo.png" /><link rel="apple-touch-icon" href="/logo.png" /><meta property="og:site_name" content="MONRIX" /><meta property="og:image" content="https://monrix.run/banner.png" /><meta name="twitter:card" content="summary_large_image" /><meta name="twitter:image" content="https://monrix.run/banner.png" />
-  <script type="module" crossorigin src="/assets/modulepreload-polyfill-B5Qt9EMX.js"></script>
-  <script type="module" crossorigin src="/assets/site-A2PvD1kf.js"></script>
-  <link rel="stylesheet" crossorigin href="/assets/site-DsI4QA2_.css">
-  <link rel="stylesheet" href="/assets/monrix-dark.css">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <meta name="theme-color" content="#103b2c">
+  <title>SOLCOVE · Security</title>
+  <meta name="description" content="See which details a wallet, router, node, bridge operator and public observer can learn from a SOLC trade and a treasury transfer.">
+  <meta property="og:title" content="SOLCOVE · Security">
+  <meta property="og:description" content="See which details a wallet, router, node, bridge operator and public observer can learn from a SOLC trade and a treasury transfer.">
+  <meta property="og:site_name" content="SOLCOVE">
+  <meta property="og:image" content="https://cianmanrun.github.io/solc/banner.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://cianmanrun.github.io/solc/banner.png">
+  <link rel="icon" type="image/png" href="logo.png">
+  <link rel="apple-touch-icon" href="logo.png">
+  <link rel="stylesheet" href="assets/site-DsI4QA2_.css">
+  <link rel="stylesheet" href="assets/cove.css">
+  <script type="module" src="assets/boards.js"></script>
 </head>
 <body>
 <div id="wrapper">
 <div id="hdr"></div>
 
-<div class="topic">
-  <div class="catbg"><span>Security: the threat model, in full</span><span class="pages">Board: Infrastructure · sticky</span></div>
-
-  <div class="post" id="adversaries">
-    <div class="poster"><div class="name op">MONRIX</div><div class="rank">Hero Member</div><div class="stars x">★★★★★</div><div class="avatar"><img src="/logo.png" alt="MONRIX" /></div>Activity: 0.1<br>Merit: honest<br><span class="on">Online</span></div>
-    <div class="postarea">
-      <div class="phead"><span class="subject">Security: the threat model, in full</span><span class="date">« <b>on:</b> today »</span></div>
-      <div class="inner">
-        <p class="lead">In plain words: who could be watching you, and what this app does about each of them. Anything not on this page is not protected.</p>
-        <h3>The short version</h3>
-        <ul>
-          <li><b>People reading the Solana blockchain.</b> They see all your trades. Nothing can stop that. The app keeps your trading money separate from your savings so the trades do not point at the savings.</li>
-          <li><b>People reading the Monero blockchain.</b> They see nothing useful. That is the whole reason Monero is the savings account.</li>
-          <li><b>Websites and servers you connect to.</b> They see your IP. The built-in VPN or Tor fixes that for everything the app does.</li>
-          <li><b>The swap service.</b> Sees the amount and your Monero address, and your IP unless the VPN is on. The app shows you this before you pay and rates them on whether they ask for ID.</li>
-          <li><b>Your internet provider.</b> Sees where your traffic goes, not what is in it. The VPN hides the destinations too.</li>
-          <li><b>Someone who steals your laptop.</b> Everything is encrypted with your master password. Use full-disk encryption as well.</li>
-          <li><b>A virus on your computer.</b> Not protected. Nothing can protect a wallet on an infected machine.</li>
-        </ul>
-        <h3>The full table: adversaries, ordered by how well they are handled</h3>
-        <p class="small dim">"Partial" means the mitigation exists and depends on your configuration or on third parties.</p>
-        <div class="tblwrap"><table class="ft">
-          <tr><th>Adversary</th><th>Capability</th><th>Protection</th><th>How</th></tr>
-          <tr><td>Chain analysis, Solana</td><td>Reads every transaction, clusters addresses, tags exchange deposits</td><td class="lv-none">none on-chain</td><td>Dedicated trading key separate from treasury; value exits through single-use provider deposit addresses</td></tr>
-          <tr><td>Chain analysis, Monero</td><td>Ring heuristics, timing, output age</td><td class="lv-strong">strong (protocol)</td><td>Reference wallet, default ring size, fresh subaddress per counterparty, coin control for dust</td></tr>
-          <tr><td>Chain analysis, Zcash</td><td>Transparent pool is Bitcoin-like; shielded pool is encrypted</td><td class="lv-part">partial, strong once shielded</td><td>Pools shown separately, FullPrivacy default, transparent balance flagged, shield-all</td></tr>
-          <tr><td>RPC and API operators</td><td>Log IP and queried addresses, correlate over time</td><td class="lv-part">partial</td><td>One tunnelled client (WireGuard or Tor), private RPC URL setting, public-RPC warning, observers panel</td></tr>
-          <tr><td>Swap providers</td><td>Know deposit tx, settle address, amounts, IP; may request identity</td><td class="lv-part">partial</td><td>Disclosure before every order, KYC rating and log policy shown, tunnelled path, refund address required</td></tr>
-          <tr><td>ISP and local network</td><td>Destinations and timing of all traffic</td><td class="lv-part">partial</td><td>Built-in WireGuard for app traffic, system WireGuard control and verification, Tor, DNS-leak test</td></tr>
-          <tr><td>VPN operator</td><td>All destinations once tunnelled</td><td class="lv-part">partial</td><td>Tor as a second hop for app traffic; stated in the UI</td></tr>
-          <tr><td>Malware on the host</td><td>Memory, keystrokes, clipboard</td><td class="lv-none">out of scope</td><td>Vault key zeroised on lock; wallet processes on loopback with random login. A compromised host defeats every wallet.</td></tr>
-          <tr><td>Disk seizure</td><td>Files at rest</td><td class="lv-strong">strong</td><td>Vault: Argon2id (64 MiB, 3 passes) and XChaCha20-Poly1305. Monero wallet files encrypted by monero-wallet-rpc. Zcash keys inside the node wallet.</td></tr>
-          <tr><td>The authors</td><td>—</td><td class="lv-strong">not applicable</td><td>No server, no telemetry, no update check, no analytics on this site</td></tr>
-        </table></div>
-      </div>
-    </div>
+<div class="topic" id="topic">
+ <div class="catbg"><span>[SECURITY] A privacy map for a SOLC trade</span><span class="pages">Security · [1]</span></div>
+ <div class="post" id="adversaries">
+  <div class="poster">
+   <div class="name op">SOLCOVE</div><div class="rank">Project notes</div>
+   <div class="stars" aria-hidden="true">★★★★★</div>
+   <div class="avatar"><img src="logo.png" alt="SOLCOVE" width="64" height="64"></div>
+   <span>Security</span><br><span>Pinned</span><br><br>
+   <a href="guide.html">Start here</a>
   </div>
-
-  <div class="post alt" id="observers">
-    <div class="poster"><div class="name op">MONRIX</div><div class="rank">Hero Member</div><div class="stars x">★★★★★</div><div class="avatar"><img src="/logo.png" alt="MONRIX" /></div><span class="on">Online</span></div>
-    <div class="postarea">
-      <div class="phead"><span class="subject">Re: Security — technical details: who sees what, and the rules the code follows</span><span class="date">« <b>Reply #1</b> »</span></div>
-      <div class="inner">
-        <p>A deterministic module (<code>src/lib/privacy.ts</code>) turns the current state into warnings, each with a level and an observer. It runs before swaps, orders, Zcash sends and node changes, and in the status bar. It lists facts; it does not score.</p>
-        <table class="spec">
-          <tr><td>Solana swap</td><td>Ledger is public. Phantom's RPC sees the transaction in browser mode. Public RPC logs IP. No tunnel means real IP. Token red flags: mint or freeze authority enabled, thin liquidity.</td></tr>
-          <tr><td>Exchange order</td><td>Provider sees IP (Tor, VPN or real, stated), deposit tx, settle address, amounts. Monero address reuse. Transparent ZEC leg. KYC rating C or D.</td></tr>
-          <tr><td>Zcash send</td><td>Transparent sender, transparent recipient, any policy below FullPrivacy (critical), and the note that node and network path still see timing.</td></tr>
-          <tr><td>Monero node</td><td>Remote node sees IP, restore height and fetched outputs; remote marked trusted is critical; a local node still reveals that the IP runs Monero at the P2P layer.</td></tr>
-          <tr><td>Monero outputs</td><td>Merging outputs from different subaddresses proves common ownership to anyone who knows them; dust spent with real funds links them to whoever sent it.</td></tr>
-          <tr><td>Network</td><td>Clearnet; tunnel enabled but down (fails closed); VPN only (operator sees destinations).</td></tr>
-        </table>
-        <h3>Rules the code follows</h3>
-        <ul>
-          <li><b>Name the observer.</b> Every warning says who learns what.</li>
-          <li><b>Keys stay in the software that owns them.</b> Monero keys in monero-wallet-rpc, Zcash keys in the node wallet, the Solana trading key in the Rust vault. The UI process sees none of them.</li>
-          <li><b>One network path.</b> Every request goes through one client with one tunnel switch.</li>
-          <li><b>Fail closed.</b> Tunnel enabled and unreachable means requests fail.</li>
-          <li><b>No inferred state presented as measured.</b> Kill-switch state is labelled inferred. The DNS test resolves real names. Exit IP is fetched each time.</li>
-          <li><b>The agent proposes.</b> It has no reference to signing or ordering functions.</li>
-          <li><b>Everything audited.</b> Signatures, sends, orders, proposals, decisions and model calls are written to a local audit table.</li>
-        </ul>
-        <div class="quoteheader">Not protected</div>
-        <div class="quote bad">A compromised operating system, a malicious RPC you chose, a provider that requests identity after deposit, chain analysis on Solana or transparent Zcash, timing correlation by an observer of both your ISP and a provider, and your own address reuse.</div>
-      </div>
-    </div>
+  <div class="postarea">
+   <div class="phead"><span class="subject"><a href="#adversaries">Start with the question you want to answer</a></span><span class="date">Threat model · <a href="#adversaries">#1</a></span></div>
+   <div class="inner">
+<p>Can someone see how much SOLC you bought? Can a quote service tell that you considered a larger order? Can anyone looking at your trading wallet infer what you keep for the long term? Each question has a different observer and a different source of information.</p>
+<h3>The short version</h3>
+<p>A Solana trade leaves a public record. Opening another wallet can make budgeting easier, but a transfer between two public accounts remains visible. A private destination can change what later observers see. It cannot remove records already held by an exchange or a network service.</p>
+<h3>Who has access to which evidence?</h3>
+<div class="tblwrap"><table class="ft"><tr><th>Observer</th><th>What they can learn</th><th>What remains uncertain</th><th>Useful check</th></tr>
+<tr><td>Public explorer visitor</td><td>Addresses, programs, token movements and ordering</td><td>The human identity behind a new address</td><td>Read the final receipt yourself</td></tr>
+<tr><td>Quote service</td><td>Token pair, size, time and network metadata</td><td>Whether you accepted a particular quote</td><td>Review a quote before connecting</td></tr>
+<tr><td>Wallet extension</td><td>Selected account, origin and requested actions</td><td>Balances in unrelated wallet software</td><td>Inspect permissions and connected sites</td></tr>
+<tr><td>RPC operator</td><td>Queries, account lookups and relayed transactions</td><td>Your intent behind a balance read</td><td>Review the selected endpoint</td></tr>
+<tr><td>Classic bridge operator</td><td>Deposit and release details across two chains</td><td>What you do after leaving the bridge</td><td>Read the operator and custody disclosures</td></tr>
+<tr><td>Private exchange provider</td><td>Order terms, payment details and any requested identification</td><td>Activity outside that provider</td><td>Read retention and refund policies</td></tr>
+<tr><td>Someone using your device</td><td>Open tabs, stored preferences and accessible history</td><td>Records protected by other accounts</td><td>Review the browser profile and lock the device</td></tr>
+</table></div>
+<h3>Two limits that matter</h3>
+<p>First, a service can retain information without writing it to a blockchain. A quote that expires is a good example. Second, two pieces of information can be much more revealing together. A public address and a request log may connect a transaction to a device even when neither record names the owner.</p>
+<div class="note">A privacy claim should identify the observer and the exact information being protected. “Private trading” without that detail gives you very little to check.</div>
+   </div>
   </div>
-
-  <div class="post" id="xmr-vs-zec">
-    <div class="poster"><div class="name op">MONRIX</div><div class="rank">Hero Member</div><div class="stars x">★★★★★</div><div class="avatar"><img src="/logo.png" alt="MONRIX" /></div><span class="on">Online</span></div>
-    <div class="postarea">
-      <div class="phead"><span class="subject">Re: Security — Monero and Zcash: similar cryptography, very different crowds to hide in</span><span class="date">« <b>Reply #2</b> »</span></div>
-      <div class="inner">
-        <p>In a fully shielded Zcash transaction (shielded in, shielded out) the sender is hidden by proving membership in the whole shielded pool, not by picking decoys. Monero's full-chain membership proofs (FCMP++, the upgrade replacing the fixed 16-member rings) hide the sender the same way: membership in the accumulated set of every output ever created, with no ring chosen by the wallet. For a shielded-to-shielded send, Zcash's sender privacy is at least as strong cryptographically.</p>
-        <p><b>What differs is the effective anonymity set.</b> Zcash's set is everyone who chose the shielded pool. Monero's is everyone, ever, with no choice involved. Privacy that is optional is privacy a minority uses, and a minority is easier to study.</p>
-        <div class="tblwrap"><table class="ft">
-          <tr><th>Property</th><th class="xmr">Monero</th><th>Zcash, fully shielded</th><th class="cex">Zcash, transparent</th></tr>
-          <tr><td>Privacy is</td><td class="lv-strong">mandatory</td><td class="lv-part">opt-in</td><td class="lv-none">absent</td></tr>
-          <tr><td>Sender hidden among</td><td class="lv-strong">every output on the chain (FCMP++); 16 decoys per input today</td><td class="lv-part">every note in that shielded pool</td><td class="lv-none">nobody</td></tr>
-          <tr><td>Amounts</td><td class="lv-strong">hidden</td><td class="lv-strong">hidden</td><td class="lv-none">public</td></tr>
-          <tr><td>Receiver</td><td class="lv-strong">one-time stealth address</td><td class="lv-strong">shielded address, encrypted note</td><td class="lv-none">public</td></tr>
-          <tr><td>Set fragmentation</td><td class="lv-strong">one set</td><td class="lv-part">split across Sapling and Orchard pools; moving between pools or in from transparent reveals the amount</td><td class="lv-none">n/a</td></tr>
-          <tr><td>Weak point</td><td class="lv-part">timing and the network path; exchange hops</td><td class="lv-part">the transparent side: most inflows and many wallets still touch it</td><td class="lv-none">everything</td></tr>
-        </table></div>
-        <h3>What MONRIX does with that</h3>
-        <ul>
-          <li><b>Monero is the default treasury.</b> The Exchange proposes a fresh Monero subaddress for settlement, and the Agent's "move profit to private" rule template points at XMR.</li>
-          <li><b>Zcash is kept shielded by force of habit.</b> Transparent and shielded balances are never summed. Transparent funds are flagged until shielded. Sends default to FullPrivacy and anything lower is a critical warning.</li>
-          <li><b>The pool is named.</b> Zcash balances show Orchard, Sapling and transparent separately, because they are three different crowds.</li>
-          <li><b>Neither chain fixes the path.</b> Both wallets talk to nodes over the same tunnel switch, because the network layer is where either one is most often deanonymised in practice.</li>
-        </ul>
-        <div class="note"><b>Honest footnote.</b> Shielded Zcash adoption is growing and the gap narrows as it does. This post describes the sets as they are, not as either project hopes they will be.</div>
-      </div>
-    </div>
+ </div>
+ <div class="post alt" id="observers">
+  <div class="poster">
+   <div class="name s">Request trail</div><div class="rank">Field guide</div>
+   <div class="stars" aria-hidden="true">★★★★</div>
+   <div class="avatar"><img src="logo.png" alt="SOLCOVE" width="64" height="64"></div>
+   <span>Security</span><br><span>Reply #1</span><br><br>
+   <a href="index.html">Board index</a>
   </div>
-
-  <div class="post alt" id="disk">
-    <div class="poster"><div class="name op">MONRIX</div><div class="rank">Hero Member</div><div class="stars x">★★★★★</div><div class="avatar"><img src="/logo.png" alt="MONRIX" /></div><span class="on">Online</span></div>
-    <div class="postarea">
-      <div class="phead"><span class="subject">Re: Security — technical details: data on disk</span><span class="date">« <b>Reply #3</b> »</span></div>
-      <div class="inner">
-        <p>Use full-disk encryption. These files describe your own activity.</p>
-        <table class="spec">
-          <tr><td>monrix.db</td><td>SQLite: settings, encrypted secrets, activity, trades, orders, rules, proposals, audit. Secrets are ciphertext; the rest is plaintext metadata about your own activity.</td></tr>
-          <tr><td>monero/wallets/</td><td>Wallet files encrypted by monero-wallet-rpc with the wallet password.</td></tr>
-          <tr><td>wg/*.conf</td><td>WireGuard configs including the private key, because WireGuard must read them. Mode 0600 on Unix.</td></tr>
-          <tr><td>logs/</td><td>Standard output of managed processes. Review before sharing.</td></tr>
-        </table>
-      </div>
-    </div>
+  <div class="postarea">
+   <div class="phead"><span class="subject"><a href="#observers">Re: Follow a purchase from search to settlement</a></span><span class="date">Request trail · <a href="#observers">#2</a></span></div>
+   <div class="inner">
+<p>Consider a visitor who opens SOLCOVE, looks at the SOLC chart, requests a quote and signs a swap. The following steps leave different records. Closing the tab changes which records are still available on that device, but it cannot erase all the others.</p>
+<h3>Before the wallet opens</h3>
+<p>The page host receives a request for the site. Market data comes from other services. A request for the SOLC pool can reveal interest in that market. The shared ticker also reads prices for SOL, XMR and ZEC. These requests are routine reads and do not authorize a debit.</p>
+<h3>While reviewing an order</h3>
+<p>A wallet connection makes a public address available to the page. Balance reads can share that address with the configured RPC provider. A route request carries information about the proposed swap. The wallet receives transaction instructions to display before signing. Rejecting the request leaves the remote reads in place.</p>
+<h3>After the swap</h3>
+<p>A successful Solana transaction can be inspected independently by signature. The token accounts, fee payer, program calls and timing are public. If you bridge afterward, another ledger can show the receiving side. Near-identical times and amounts can connect the two records even when addresses differ.</p>
+<h3>Classic operator risk</h3>
+<p>Review the <a href="https://solanaclassic.io/network">current network information</a> and <a href="https://solanaclassic.io/bridge">bridge disclosures</a> before relying on a cross-chain release. Check who runs the validators and who controls the signing keys. Several signatures under one operator still leave a single organization in control. Check published audits, suspension procedures and the current withdrawal path.</p>
+<h3>A quick audit you can repeat</h3>
+<ol><li>Open the browser’s Network panel with no wallet connected. Reload the board and group requests by domain.</li><li>Change the chart asset and identify the market endpoint that receives the new symbol or pool.</li><li>Start a connection check only if you are comfortable disclosing network information to its providers.</li><li>Compare the requests with the list on the network board. Avoid sharing a raw browser log. It can include addresses or account data.</li></ol>
+<div class="actions"><a class="btn sol" href="network.html">Network guide</a><a class="btn grey" href="terminal.html#sources">Terminal data sources</a></div>
+   </div>
   </div>
+ </div>
+ <div class="post" id="xmr-vs-zec">
+  <div class="poster">
+   <div class="name s">Treasury comparison</div><div class="rank">Field guide</div>
+   <div class="stars" aria-hidden="true">★★★★</div>
+   <div class="avatar"><img src="logo.png" alt="SOLCOVE" width="64" height="64"></div>
+   <span>Security</span><br><span>Reply #2</span><br><br>
+   <a href="index.html">Board index</a>
+  </div>
+  <div class="postarea">
+   <div class="phead"><span class="subject"><a href="#xmr-vs-zec">Re: Private receipts still have boundaries</a></span><span class="date">Treasury comparison · <a href="#xmr-vs-zec">#3</a></span></div>
+   <div class="inner">
+<p>The treasury design considers Monero and shielded Zcash because they change what a public observer can see about a payment. Both use their own networks and wallet software. Neither changes the visibility of a SOLC trade that already settled on Solana.</p>
+<h3>Compare the receiving side</h3>
+<div class="tblwrap"><table class="ft"><tr><th>Question</th><th>Monero</th><th>Zcash</th></tr>
+<tr><td>What does the receiving wallet do?</td><td>Scans outputs to identify payments it can receive.</td><td>Scans the relevant accounts and pools for incoming value.</td></tr>
+<tr><td>What can a public address reveal?</td><td>Public transaction data alone does not give a simple account balance.</td><td>A transparent destination can expose amounts. Shielded details depend on the transfer type.</td></tr>
+<tr><td>What can go wrong at the exchange?</td><td>The provider may retain the order and link the depositing and receiving details.</td><td>The provider may support only a transparent destination or a subset of receiver types.</td></tr>
+<tr><td>What can a viewing permission share?</td><td>Some incoming activity and related wallet information, depending on the export.</td><td>Information about the accounts, pools and directions covered by that key.</td></tr>
+</table></div>
+<h3>One payment, three records</h3>
+<p>Suppose you sell SOLC on Solana, then place an order with an independent exchange to receive XMR. The sale signature answers how much SOL arrived in the trading account. The exchange order connects a particular deposit to the payout terms. The recipient’s wallet answers whether the expected XMR arrived. Each record covers a different part of the journey.</p>
+<p>If someone asks for the proceeds of the original sale, a wallet history from the receiving side may disclose unrelated activity while failing to answer the question. Start with the sale transaction and limit any additional disclosure to what is missing. When an accountant or auditor needs a wider history, agree on the relevant time period and accounts first.</p>
+<h3>What do you need as evidence?</h3>
+<p>If the question is whether a payment arrived, begin with the receiving wallet, its synchronization progress and the amount credited. A provider status alone cannot answer that question. If the question is what an operator knew, look at the order terms and information provided when opening the order.</p>
+<h3>When a payment needs review</h3>
+<p>Keep the narrowest evidence that answers the question. A public transaction signature may reveal other accounts. A complete viewing key may reveal many payments. A screenshot may include unrelated balances. Review the scope before sharing a record with anyone.</p>
+   </div>
+  </div>
+ </div>
+ <div class="post alt" id="disk">
+  <div class="poster">
+   <div class="name s">Local records</div><div class="rank">Field guide</div>
+   <div class="stars" aria-hidden="true">★★★★</div>
+   <div class="avatar"><img src="logo.png" alt="SOLCOVE" width="64" height="64"></div>
+   <span>Security</span><br><span>Reply #3</span><br><br>
+   <a href="index.html">Board index</a>
+  </div>
+  <div class="postarea">
+   <div class="phead"><span class="subject"><a href="#disk">Re: What stays on this device?</a></span><span class="date">Local records · <a href="#disk">#4</a></span></div>
+   <div class="inner">
+<p>Browser storage belongs to a particular site origin and browser profile. A watchlist saved on a computer may be absent on a phone. Opening a second copy on localhost gives it a different storage area. A private window can lose its records when closed.</p>
+<h3>Check the storage boundary</h3>
+<div class="tblwrap"><table class="ft"><tr><th>Record</th><th>Where to look</th><th>What clearing this site changes</th></tr>
+<tr><td>Watchlist and preferences</td><td>Browser site storage</td><td>Local selections may disappear.</td></tr>
+<tr><td>Local trade records</td><td>Terminal history for the selected wallet</td><td>A convenience view may be lost. The ledger remains.</td></tr>
+<tr><td>Wallet authorization</td><td>Connected sites in the wallet</td><td>Disconnect there to remove the current permission.</td></tr>
+<tr><td>Exchange order</td><td>Provider records and your own receipt</td><td>The provider’s copy remains subject to its policy.</td></tr>
+<tr><td>Network results</td><td>Current page and remote service logs</td><td>Clear result removes the displayed values.</td></tr>
+</table></div>
+<h3>Before switching computers</h3>
+<p>Save important transaction signatures and order references in a protected place. Verify you can recover your separate wallet using its documented recovery procedure. Avoid pasting any wallet secret into a site to restore a watchlist. Once the new profile is ready, review old site connections in the wallet and remove the ones you no longer need.</p>
+<h3>Scope of this release</h3>
+<p>The public source contains browser assets and a local preview server. It has no hosted portfolio login or private wallet recovery service. The desktop treasury and automation descriptions are design notes. Treat any unsolicited message offering to activate these features with a seed phrase as unsafe.</p>
+<div class="actions"><a class="btn sol" href="download.html">Inspect the browser build</a><a class="btn grey" href="vault.html">Read the vault design</a></div>
+   </div>
+  </div>
+ </div>
 </div>
-
 <div id="ftr"></div>
 </div>
 </body>

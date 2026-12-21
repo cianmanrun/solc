@@ -1,5 +1,5 @@
-const targetUrl = process.env.MONRIX_URL || 'http://127.0.0.1:4391/app.html';
-const walletType = process.env.MONRIX_WALLET || 'phantom';
+const targetUrl = process.env.SOLCOVE_URL || 'http://127.0.0.1:4391/app.html';
+const walletType = process.env.SOLCOVE_WALLET || 'phantom';
 const tabs = await fetch('http://127.0.0.1:9333/json').then((response) => response.json());
 const tab = tabs.find((item) => item.type === 'page');
 if (!tab) throw new Error('No Chrome debugging tab is available');
@@ -105,4 +105,3 @@ if (result.connectCalls !== 1 || !result.connected || !result.disconnectButton |
   throw new Error(`Wallet QA failed: ${JSON.stringify(result)}`);
 }
 console.log(JSON.stringify({ ok: true, provider: `simulated ${walletType} injection`, ...result }, null, 2));
-

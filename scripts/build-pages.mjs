@@ -2,16 +2,16 @@ import { cpSync, mkdirSync, readFileSync, readdirSync, writeFileSync } from 'nod
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
-// Publish the root site, leaving the mirror, local server and legacy CNAME untouched.
+// Publish the root site, leaving the mirror, local server and local tools untouched.
 const source = fileURLToPath(new URL('../', import.meta.url));
 const out = join(source, '_pages');
 const base = (process.env.PAGES_URL || 'https://cianmanrun.github.io/solc').replace(/\/+$/, '');
-mkdirSync(out);
+mkdirSync(out, { recursive: true });
 for (const file of ['assets', 'shots', 'logo.png', 'banner.png', '.nojekyll']) {
   cpSync(join(source, file), join(out, file), { recursive: true });
 }
 function portable(text) {
-  return text.replaceAll('https://monrix.run/banner.png', base + '/banner.png')
+  return text.replaceAll('https://cianmanrun.github.io/solc/banner.png', base + '/banner.png')
     .replace(/(["'\x60])\/(?=assets\/|shots\/|logo\.png|banner\.png|[\w-]+\.html)/g, '$1./');
 }
 for (const name of readdirSync(source).filter(n => n.endsWith('.html'))) {

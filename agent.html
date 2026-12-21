@@ -1,77 +1,87 @@
 <!doctype html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" /><meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Agent - MONRIX</title>
-  <meta name="description" content="Treasury rules evaluated against live balances, natural-language control through Claude, approval-first execution. The agent has no signing power." />
-  <link rel="icon" type="image/png" href="/logo.png" /><link rel="icon" type="image/png" sizes="400x400" href="/logo.png" /><link rel="apple-touch-icon" href="/logo.png" /><meta property="og:site_name" content="MONRIX" /><meta property="og:image" content="https://monrix.run/banner.png" /><meta name="twitter:card" content="summary_large_image" /><meta name="twitter:image" content="https://monrix.run/banner.png" />
-  <script type="module" crossorigin src="/assets/modulepreload-polyfill-B5Qt9EMX.js"></script>
-  <script type="module" crossorigin src="/assets/site-A2PvD1kf.js"></script>
-  <link rel="stylesheet" crossorigin href="/assets/site-DsI4QA2_.css">
-  <link rel="stylesheet" href="/assets/monrix-dark.css">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <meta name="theme-color" content="#103b2c">
+  <title>SOLCOVE · Agent</title>
+  <meta name="description" content="Work through a proposed treasury rule for SOLC trades. Check realized results, reserves and the limits of automatic decisions.">
+  <meta property="og:title" content="SOLCOVE · Agent">
+  <meta property="og:description" content="Work through a proposed treasury rule for SOLC trades. Check realized results, reserves and the limits of automatic decisions.">
+  <meta property="og:site_name" content="SOLCOVE">
+  <meta property="og:image" content="https://cianmanrun.github.io/solc/banner.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://cianmanrun.github.io/solc/banner.png">
+  <link rel="icon" type="image/png" href="logo.png">
+  <link rel="apple-touch-icon" href="logo.png">
+  <link rel="stylesheet" href="assets/site-DsI4QA2_.css">
+  <link rel="stylesheet" href="assets/cove.css">
+  <script type="module" src="assets/boards.js"></script>
 </head>
 <body>
 <div id="wrapper">
 <div id="hdr"></div>
 
-<div class="topic">
-  <div class="catbg"><span>Agent: automation that can propose, and nothing else</span><span class="pages">Board: Settlement (private)</span></div>
-
-  <div class="post">
-    <div class="poster"><div class="name op">MONRIX</div><div class="rank">Hero Member</div><div class="stars x">★★★★★</div><div class="avatar"><img src="/logo.png" alt="MONRIX" /></div>Activity: 0.1<br>Merit: honest<br><span class="on">Online</span></div>
-    <div class="postarea">
-      <div class="phead"><span class="subject">Agent: automation that can propose, and nothing else</span><span class="date">« <b>on:</b> today »</span></div>
-      <div class="inner">
-        <p class="lead">An optional helper. You write a rule in plain English, such as "when my profit passes $500, suggest moving 30% into Monero". It watches your balances and, when the condition is met, it <b>suggests</b> the move. It cannot move money. You click approve, and the app opens the normal screen with the numbers filled in for you to do it yourself.</p>
-        <h3>How to use it</h3>
-        <ol>
-          <li>Turn it on in Settings. It is off by default.</li>
-          <li>Type a rule in the chat box, or build one from the dropdowns: a condition, an action, and how often it may fire.</li>
-          <li>When a rule fires, a <b>proposal</b> appears with the exact amount and the reason. Approve or dismiss.</li>
-          <li>Approving opens the Exchange, Terminal or Vault screen prefilled. You still press the final button.</li>
-        </ol>
-        <p>The plain-English part uses Claude, an AI model, and needs an API key you add yourself. If you would rather not involve an AI company at all, leave the key empty: the rules built from dropdowns work without it, and nothing is sent anywhere.</p>
-        <div class="quoteheader">The one promise</div>
-        <div class="quote x">The agent has no access to your keys, your wallets or the swap services. It can only write a suggestion on your screen. This is enforced in the code, not by a setting.</div>
-        <h3>Rules, technically</h3>
-        <p>A rule is a trigger, an action and a cooldown. Triggers are evaluated against a snapshot assembled from live data: prices, balances per asset, P&amp;L.</p>
-        <table class="spec">
-          <tr><td>Triggers</td><td>realised P&amp;L above · SOL balance above · allocation above or below a percentage (SOL, USDC, XMR, ZEC, tokens) · price above or below · transparent ZEC above · treasury value above</td></tr>
-          <tr><td>Actions</td><td>propose a cross-chain move (opens Exchange prefilled) · propose a Solana swap (opens Terminal prefilled) · propose shielding ZEC (opens Vault) · notify</td></tr>
-          <tr><td>Safeguards</td><td>cooldown of at least 60 s · one pending proposal per rule · proposals above <code>agent.max_proposal_usd</code> flagged · engine off by default</td></tr>
-        </table>
-        <h3>Example</h3>
-        <div class="code"><span class="c"># you type</span>
-"When realised profit exceeds $500, propose moving 30% into XMR."
-
-<span class="c"># it becomes</span>
-trigger   <span class="p">realized_pnl_above</span>: 500
-action    <span class="p">propose_move</span>: SOL → XMR, 30%
-cooldown  3600s</div>
-        <p>When it fires, a proposal appears with the concrete amount and the rule's reasoning. Approve, and Exchange opens with the route and amount filled in.</p>
-      </div>
-    </div>
+<div class="topic" id="topic">
+ <div class="catbg"><span>[RULES] Which proceeds can leave the trading wallet?</span><span class="pages">Agent · [1]</span></div>
+ <div class="post" id="rules">
+  <div class="poster">
+   <div class="name op">SOLCOVE</div><div class="rank">Project notes</div>
+   <div class="stars" aria-hidden="true">★★★★★</div>
+   <div class="avatar"><img src="logo.png" alt="SOLCOVE" width="64" height="64"></div>
+   <span>Agent</span><br><span>Pinned</span><br><br>
+   <a href="guide.html">Start here</a>
   </div>
-
-  <div class="post alt">
-    <div class="poster"><div class="name op">MONRIX</div><div class="rank">Hero Member</div><div class="stars x">★★★★★</div><div class="avatar"><img src="/logo.png" alt="MONRIX" /></div><span class="on">Online</span></div>
-    <div class="postarea">
-      <div class="phead"><span class="subject">Re: Agent — technical details: natural language, and what is sent to Anthropic</span><span class="date">« <b>Reply #1</b> »</span></div>
-      <div class="inner">
-        <ul>
-          <li>Claude (default <code>claude-opus-5-5</code>, configurable) receives a system prompt describing the rule schema and the constraints, recent chat, and the current snapshot, and answers in a strict JSON shape: reply, suggested rules, one-off proposals.</li>
-          <li>Suggested rules are validated in Rust against the schema. Invalid ones are shown as rejected, not silently corrected.</li>
-          <li>The API key is a vault secret. Requests go through the tunnelled client. Model, token counts and results are written to the audit table.</li>
-          <li>The model is instructed, and the code enforces, that it cannot execute anything and must never ask for seeds or keys.</li>
-        </ul>
-        <h3>What is sent to Anthropic</h3>
-        <p>The snapshot shown in the Agent view: prices, balances per asset, P&amp;L, your existing rules, and your message. Not addresses, not keys, not transaction history. If that exceeds your threat model, leave the key unset; the rules engine works without it.</p>
-        <div class="note"><b>No signing power is not a setting.</b> The agent module holds no reference to the signer, the wallet RPCs or the exchange order functions. See <code>src-tauri/src/agent.rs</code>.</div>
-      </div>
-    </div>
+  <div class="postarea">
+   <div class="phead"><span class="subject"><a href="#rules">A rule should be easy to check on paper</a></span><span class="date">Rule design · <a href="#rules">#1</a></span></div>
+   <div class="inner">
+<p>Imagine you want to move part of a profitable SOLC sale into savings. An alert based on the current price cannot tell whether you actually sold, what the position cost or how much SOL the next trade needs. Start with a settled receipt and write down a rule you can audit.</p>
+<h3>The inputs</h3>
+<div class="tblwrap"><table class="ft"><tr><th>Field</th><th>How to obtain it</th><th>When to pause</th></tr>
+<tr><td>Sale proceeds</td><td>Final token movements in the confirmed order</td><td>Transaction still pending or failed</td></tr>
+<tr><td>Cost of units sold</td><td>Matched purchase records using a consistent method</td><td>The units came from an unexplained transfer</td></tr>
+<tr><td>Costs</td><td>Network and provider charges in the same unit</td><td>A cost is missing or counted twice</td></tr>
+<tr><td>Reserve</td><td>Minimum balance to keep in the active wallet</td><td>Another transaction is pending</td></tr>
+<tr><td>Destination</td><td>A verified account and a compatible route</td><td>Wrong network or expired quote</td></tr>
+</table></div>
+<h3>A worked example in SOL</h3>
+<p>Suppose a sale returns 1.20 SOL, the units sold cost 1.00 SOL and separate costs total 0.02 SOL. The realized gain is 0.18 SOL. A rule that sets aside one quarter of the gain proposes 0.045 SOL.</p>
+<p>Now suppose the wallet holds 0.32 SOL after the sale and the owner wants to leave 0.30 SOL available. Only 0.02 SOL is spare. The lower number wins. If a route needs a larger minimum deposit, the proposed action should wait.</p>
+<div class="code">realized = 1.20 − 1.00 − 0.02 = 0.18 SOL<br>share = 0.18 × 25% = 0.045 SOL<br>spare = 0.32 − 0.30 = 0.02 SOL<br>proposal = min(share, spare) = 0.02 SOL</div>
+<div class="note">This is a calculation example. No balance was queried and no transfer is scheduled. The agent board documents a proposed approval flow.</div>
+   </div>
   </div>
+ </div>
+ <div class="post alt" id="review">
+  <div class="poster">
+   <div class="name s">Review checklist</div><div class="rank">Field guide</div>
+   <div class="stars" aria-hidden="true">★★★★</div>
+   <div class="avatar"><img src="logo.png" alt="SOLCOVE" width="64" height="64"></div>
+   <span>Agent</span><br><span>Reply #1</span><br><br>
+   <a href="index.html">Board index</a>
+  </div>
+  <div class="postarea">
+   <div class="phead"><span class="subject"><a href="#review">Re: What the proposal would have to show</a></span><span class="date">Review checklist · <a href="#review">#2</a></span></div>
+   <div class="inner">
+<p>If you write “keep a quarter of my profits”, three questions remain. Which trades count? Which costs have already been deducted? Which wallet receives the funds? The rule should stay inactive until each question has one clear answer.</p>
+<h3>From sentence to approval</h3>
+<ol><li>Translate the sentence into a fixed asset, time window, cost method, percentage, minimum transfer and reserve. Show those fields to the owner.</li><li>Match each sale to a unique confirmed transaction. Detect duplicate receipts before computing the proposal.</li><li>Calculate the result using explicit units. Round down to the smallest transferable unit and keep the residual in the source wallet.</li><li>Show the calculation, the source receipt, the route and the expiration time. Allow the owner to decline without losing the original records.</li><li>Read the balance again before an approval. If the destination, route or amount changes, present it for fresh review.</li></ol>
+<h3>What stays outside the rule</h3>
+<p>A description can help someone understand a proposal. It should never choose a new recipient, infer missing cost data, or substitute for a signature. The website does not send your portfolio to a language model for this calculation.</p>
+<h3>Cases worth testing</h3>
+<div class="tblwrap"><table class="ft"><tr><th>Case</th><th>Expected decision</th><th>What to review</th></tr>
+<tr><td>Sale below cost</td><td>No proposal</td><td>Realized loss</td></tr>
+<tr><td>Same signature a second time</td><td>No duplicate action</td><td>Original record</td></tr>
+<tr><td>Balance below the reserve</td><td>Hold</td><td>Other pending spending</td></tr>
+<tr><td>Unrecognized deposit</td><td>Pause</td><td>Cost history</td></tr>
+<tr><td>Expired provider quote</td><td>Request a new review</td><td>Fees and destination</td></tr>
+</table></div>
+<div class="actions"><a class="btn sol" href="terminal.html#signing">Read a sale</a><a class="btn grey" href="vault.html#signer">Check the reserve</a><a class="btn gold" href="exchange.html#orders">Review delivery</a></div>
+   </div>
+  </div>
+ </div>
 </div>
-
 <div id="ftr"></div>
 </div>
 </body>

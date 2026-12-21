@@ -1,74 +1,88 @@
 <!doctype html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" /><meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Exchange - MONRIX</title>
-  <meta name="description" content="XMR and ZEC to and from SOL and USDC through non-custodial swap services, compared on rate, limits, ETA and KYC rating, with disclosure of what each provider learns." />
-  <link rel="icon" type="image/png" href="/logo.png" /><link rel="icon" type="image/png" sizes="400x400" href="/logo.png" /><link rel="apple-touch-icon" href="/logo.png" /><meta property="og:site_name" content="MONRIX" /><meta property="og:image" content="https://monrix.run/banner.png" /><meta name="twitter:card" content="summary_large_image" /><meta name="twitter:image" content="https://monrix.run/banner.png" />
-  <script type="module" crossorigin src="/assets/modulepreload-polyfill-B5Qt9EMX.js"></script>
-  <script type="module" crossorigin src="/assets/site-A2PvD1kf.js"></script>
-  <link rel="stylesheet" crossorigin href="/assets/site-DsI4QA2_.css">
-  <link rel="stylesheet" href="/assets/monrix-dark.css">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <meta name="theme-color" content="#103b2c">
+  <title>SOLCOVE · Exchange</title>
+  <meta name="description" content="Compare a SOLC swap on Solana, a transfer to Classic and a private treasury exchange, including receipts and recovery steps.">
+  <meta property="og:title" content="SOLCOVE · Exchange">
+  <meta property="og:description" content="Compare a SOLC swap on Solana, a transfer to Classic and a private treasury exchange, including receipts and recovery steps.">
+  <meta property="og:site_name" content="SOLCOVE">
+  <meta property="og:image" content="https://cianmanrun.github.io/solc/banner.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://cianmanrun.github.io/solc/banner.png">
+  <link rel="icon" type="image/png" href="logo.png">
+  <link rel="apple-touch-icon" href="logo.png">
+  <link rel="stylesheet" href="assets/site-DsI4QA2_.css">
+  <link rel="stylesheet" href="assets/cove.css">
+  <script type="module" src="assets/boards.js"></script>
 </head>
 <body>
 <div id="wrapper">
 <div id="hdr"></div>
 
-<div class="topic">
-  <div class="catbg"><span>Exchange: from SOL to XMR, with the disclosure in front of the button</span><span class="pages">Board: Settlement (private)</span></div>
-
-  <div class="post">
-    <div class="poster"><div class="name op">MONRIX</div><div class="rank">Hero Member</div><div class="stars x">★★★★★</div><div class="avatar"><img src="/logo.png" alt="MONRIX" /></div>Activity: 0.1<br>Merit: honest<br><span class="on">Online</span></div>
-    <div class="postarea">
-      <div class="phead"><span class="subject">Exchange: from SOL to XMR, with the disclosure in front of the button</span><span class="date">« <b>on:</b> today »</span></div>
-      <div class="inner">
-        <p class="lead">This is how your Solana profit becomes Monero or Zcash. You send SOL to a swap service, and a few minutes later XMR or ZEC arrives in your Vault. Think of it as a currency exchange booth on the internet. For those few minutes you are trusting the booth, so the app shows you everything about it before you pay.</p>
-        <h3>How to use it</h3>
-        <ol>
-          <li>Choose the direction, for example <b>SOL → XMR</b>, and the amount.</li>
-          <li>The app asks several booths at once and lists them: how much you get, how long it takes, and an <b>ID rating</b> from A to D. <b>A</b> never asks for your passport. <b>D</b> often does, sometimes after you have already paid. Prefer A and B.</li>
-          <li>Pick one. A red box appears saying exactly what this booth will learn about you: the amount, your Monero address, and your IP unless the VPN is on.</li>
-          <li>Click <b>order</b>. The app shows you the address to pay and the exact amount. You pay it from the trading screen. The order is tracked until the Monero arrives.</li>
-        </ol>
-        <div class="quoteheader">Three habits</div>
-        <div class="quote x">Turn the VPN on first. Let the app give the booth a fresh Monero address (it does this by default). Keep amounts boring; round numbers at odd hours stand out.</div>
-        <h3>Routes</h3>
-        <ul>
-          <li>XMR ⇄ SOL, ZEC ⇄ SOL, USDC (Solana) ⇄ XMR or ZEC. SOL ⇄ USDC on-chain belongs in the Terminal.</li>
-          <li>Quotes fan out to all enabled providers in parallel with a 20-second budget each, sorted by output; failures show the provider's own error.</li>
-          <li>Each quote shows rate, amount out, minimum and maximum, ETA, KYC rating, fixed or floating, latency, and notes such as log policy or geographic restrictions.</li>
-        </ul>
-        <h3>Providers</h3>
-        <table class="spec">
-          <tr><td>SideShift</td><td>Public pair endpoint for quotes; variable shifts; optional account secret and affiliate id. Restricts some jurisdictions.</td></tr>
-          <tr><td>Trocador</td><td>Aggregator across many exchanges with per-exchange KYC ratings and log policies. API key required. Each sub-provider is its own row.</td></tr>
-          <tr><td>ChangeNOW</td><td>Partner API key required. Standard floating flow.</td></tr>
-          <tr><td>Exolix</td><td>Public rate endpoint; key optional.</td></tr>
-        </table>
-      </div>
-    </div>
+<div class="topic" id="topic">
+ <div class="catbg"><span>[ROUTES] Swap, bridge or set aside proceeds?</span><span class="pages">Exchange · [1]</span></div>
+ <div class="post" id="routes">
+  <div class="poster">
+   <div class="name op">SOLCOVE</div><div class="rank">Project notes</div>
+   <div class="stars" aria-hidden="true">★★★★★</div>
+   <div class="avatar"><img src="logo.png" alt="SOLCOVE" width="64" height="64"></div>
+   <span>Exchange</span><br><span>Pinned</span><br><br>
+   <a href="guide.html">Start here</a>
   </div>
-
-  <div class="post alt">
-    <div class="poster"><div class="name op">MONRIX</div><div class="rank">Hero Member</div><div class="stars x">★★★★★</div><div class="avatar"><img src="/logo.png" alt="MONRIX" /></div><span class="on">Online</span></div>
-    <div class="postarea">
-      <div class="phead"><span class="subject">Re: Exchange — technical details: orders, refunds, disclosure</span><span class="date">« <b>Reply #1</b> »</span></div>
-      <div class="inner">
-        <h3>Orders, failures, refunds</h3>
-        <ul>
-          <li>A refund address is requested on every order and prefilled from your own wallets. A missing refund address is flagged on the order.</li>
-          <li>Orders are stored locally with the provider reference and polled. Transitions to review, refunding, refunded, failed or expired are logged at warning level.</li>
-          <li>Nothing is sent automatically. The application shows the deposit address and exact amount; you pay from the Vault or your Solana wallet.</li>
-        </ul>
-        <h3>What the provider learns</h3>
-        <p>The disclosure is generated per order: your IP path (Tor exit, VPN exit, or real), the deposit transaction, the settle address, amounts and timing. Monero settlement proposes a fresh subaddress. Zcash legs are transparent on every provider we know of, so the application tells you to shield after settlement. Solana legs tie your wallet to the provider on-chain.</p>
-        <div class="quoteheader">Quote</div>
-        <div class="quote bad"><b>These are instant exchangers, not mixers.</b> Use the tunnel, use fresh addresses, keep amounts unremarkable, and prefer providers with a no-log policy and a favourable KYC rating.</div>
-      </div>
-    </div>
+  <div class="postarea">
+   <div class="phead"><span class="subject"><a href="#routes">Pick the destination before choosing a route</a></span><span class="date">Route guide · <a href="#routes">#1</a></span></div>
+   <div class="inner">
+<p>If your goal is to trade SOLC, a swap is enough. If your goal is to use SOLC on Solana Classic, a swap is only the first part of the trip. If you want to hold a different asset, check who will deliver it and where you can receive it.</p>
+<div class="tblwrap"><table class="ft"><tr><th>Goal</th><th>Start and end</th><th>Who coordinates it</th><th>Proof</th></tr>
+<tr><td>Buy or sell SOLC</td><td>SOL and SOLC on Solana</td><td>Jupiter route reviewed in your wallet</td><td>One successful Solana transaction</td></tr>
+<tr><td>Use native SOLC</td><td>SOLC on Solana to SOLC on Classic or the reverse</td><td>External Classic bridge</td><td>Source and destination records</td></tr>
+<tr><td>Hold XMR or shielded ZEC</td><td>An asset accepted by a separate provider to a compatible wallet</td><td>Provider and destination network</td><td>Order record and a verified wallet receipt</td></tr>
+</table></div>
+<h3>Solana market</h3>
+<p>Trading here uses the Solana version of SOLC. The router searches for a way to exchange the input asset. The signature lets you inspect the programs invoked and token balances changed. A direct SOLC to XMR market is not assumed.</p>
+<h3>Classic bridge</h3>
+<p>The network describes a one-for-one transfer before fees. Check current terms and operator availability on the <a href="https://solanaclassic.io/bridge">bridge page</a>. The number of decimals differs between chains. Compare the human-readable amount in SOLC rather than the raw integer in each record.</p>
+<h3>Why two explorers can print different numbers</h3>
+<p>Imagine a transfer of 2.5 SOLC with fees set aside for this example. An account entry with six decimals expresses that amount as 2,500,000 base units. An entry with nine decimals expresses it as 2,500,000,000. The second integer is a thousand times larger, yet the human amount is identical. Divide each raw value by ten raised to its own decimal count before comparing the two sides.</p>
+<p>Now account for any fee quoted by the bridge. Write down which side pays it and in which asset. A SOL network charge and a deduction in SOLC are different entries. Subtracting one from the other without converting units can make a correct delivery look short.</p>
+<h3>Treasury exchange</h3>
+<p>The proposed desktop flow would request a quote for a supported pair, show the provider’s terms, then ask you to confirm the deposit. The browser build does not accept deposits or process cross-chain orders.</p>
+<div class="actions"><a class="btn sol" href="app.html">Open market</a><a class="btn grey" href="https://solanaclassic.io/bridge">Visit Classic bridge</a><a class="btn gold" href="vault.html">Receiving wallets</a></div>
+   </div>
   </div>
+ </div>
+ <div class="post alt" id="orders">
+  <div class="poster">
+   <div class="name s">Receipts</div><div class="rank">Field guide</div>
+   <div class="stars" aria-hidden="true">★★★★</div>
+   <div class="avatar"><img src="logo.png" alt="SOLCOVE" width="64" height="64"></div>
+   <span>Exchange</span><br><span>Reply #1</span><br><br>
+   <a href="index.html">Board index</a>
+  </div>
+  <div class="postarea">
+   <div class="phead"><span class="subject"><a href="#orders">Re: What to keep when two transactions are involved</a></span><span class="date">Receipts · <a href="#orders">#2</a></span></div>
+   <div class="inner">
+<p>Before you send funds to a provider, find the answers to four questions. Which network accepts the deposit? How much will reach the destination? What happens if the quote expires? Where can a refund go?</p>
+<h3>Record the order</h3>
+<div class="tblwrap"><table class="ft"><tr><th>Field</th><th>Why keep it</th><th>When to check</th></tr>
+<tr><td>Order reference</td><td>Lets the operator find the transfer without your recovery phrase.</td><td>Before deposit</td></tr>
+<tr><td>Deposit network and address</td><td>Shows exactly where the provider expected funds.</td><td>In the wallet preview</td></tr>
+<tr><td>Minimum, maximum and expiry</td><td>Defines which deposits qualify for the quote.</td><td>Before signing</td></tr>
+<tr><td>Destination and refund details</td><td>Determines who can receive either outcome.</td><td>Before signing</td></tr>
+<tr><td>Source signature and output reference</td><td>Separates a missed deposit from a delayed payout.</td><td>After submission</td></tr>
+</table></div>
+<h3>When the two sides disagree</h3>
+<ol><li>A quote expired before you paid. Discard its deposit instructions and start fresh.</li><li>The deposit landed and the status is pending. Preserve the receipt and check the provider’s confirmations policy. Avoid a duplicate deposit.</li><li>The provider says paid. Match the destination network, amount and address in your own synced wallet. A shielded payment may require the receiving wallet to see its value.</li><li>A refund is offered. Verify the return network and fee independently. Support should never need a wallet secret.</li></ol>
+<h3>What the provider learns</h3>
+<p>Even if the final payment enters a private wallet, a provider can still see the source transaction, order amount, destination details and timing. The provider might also require identification. Read its current terms and decide whether that disclosure is acceptable before committing funds.</p>
+   </div>
+  </div>
+ </div>
 </div>
-
 <div id="ftr"></div>
 </div>
 </body>

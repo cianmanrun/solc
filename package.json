@@ -1,5 +1,5 @@
 {
-  "name": "monrix-local",
+  "name": "solcove-local",
   "private": true,
   "scripts": {
     "mirror": "node scripts/mirror.mjs",

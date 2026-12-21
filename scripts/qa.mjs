@@ -3,7 +3,7 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 
 const pages = ['/', '/guide.html', '/app.html', '/terminal.html', '/download.html', '/privacy.html', '/vault.html', '/exchange.html', '/agent.html', '/network.html'];
-const baseUrl = process.env.MONRIX_URL || 'http://127.0.0.1:4391';
+const baseUrl = process.env.SOLCOVE_URL || 'http://127.0.0.1:4391';
 const tabs = await fetch('http://127.0.0.1:9333/json').then((response) => response.json());
 const tab = tabs.find((item) => item.type === 'page');
 if (!tab) throw new Error('No Chrome debugging tab is available');
@@ -49,7 +49,7 @@ for (const path of pages) {
   results.push(JSON.parse(evaluated.result.result.value));
   if (path === '/' || path === '/app.html') {
     const screenshot = await call('Page.captureScreenshot', { format: 'png', captureBeyondViewport: true });
-    const filename = path === '/' ? 'monrix-local-home.png' : 'monrix-local-app.png';
+    const filename = path === '/' ? 'solcove-local-home.png' : 'solcove-local-app.png';
     await writeFile(join(tmpdir(), filename), Buffer.from(screenshot.result.data, 'base64'));
   }
 }

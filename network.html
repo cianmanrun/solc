@@ -1,77 +1,85 @@
 <!doctype html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" /><meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Network: built-in VPN - MONRIX</title>
-  <meta name="description" content="A WireGuard VPN inside the wallet: no driver, no admin rights, fails closed. Plus Tor routing, system WireGuard control and real leak tests." />
-  <link rel="icon" type="image/png" href="/logo.png" /><link rel="icon" type="image/png" sizes="400x400" href="/logo.png" /><link rel="apple-touch-icon" href="/logo.png" /><meta property="og:site_name" content="MONRIX" /><meta property="og:image" content="https://monrix.run/banner.png" /><meta name="twitter:card" content="summary_large_image" /><meta name="twitter:image" content="https://monrix.run/banner.png" />
-  <script type="module" crossorigin src="/assets/modulepreload-polyfill-B5Qt9EMX.js"></script>
-  <script type="module" crossorigin src="/assets/site-A2PvD1kf.js"></script>
-  <link rel="stylesheet" crossorigin href="/assets/site-DsI4QA2_.css">
-  <link rel="stylesheet" href="/assets/monrix-dark.css">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <meta name="theme-color" content="#103b2c">
+  <title>SOLCOVE · Network</title>
+  <meta name="description" content="Check the public address and network information a service might associate with a SOLC market request.">
+  <meta property="og:title" content="SOLCOVE · Network">
+  <meta property="og:description" content="Check the public address and network information a service might associate with a SOLC market request.">
+  <meta property="og:site_name" content="SOLCOVE">
+  <meta property="og:image" content="https://cianmanrun.github.io/solc/banner.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://cianmanrun.github.io/solc/banner.png">
+  <link rel="icon" type="image/png" href="logo.png">
+  <link rel="apple-touch-icon" href="logo.png">
+  <link rel="stylesheet" href="assets/site-DsI4QA2_.css">
+  <link rel="stylesheet" href="assets/cove.css">
+  <script type="module" src="assets/boards.js"></script>
 </head>
 <body>
 <div id="wrapper">
 <div id="hdr"></div>
 
-<div class="topic">
-  <div class="catbg"><span>Network: the VPN is inside the wallet</span><span class="pages">Board: Infrastructure</span></div>
-
-  <div class="post">
-    <div class="poster"><div class="name s">Network</div><div class="rank">Sr. Member</div><div class="stars s">★★★★</div><div class="avatar s">NET</div>Activity: live<br>Merit: measured<br><span class="on">Online</span></div>
-    <div class="postarea">
-      <div class="phead"><span class="subject">Network: the VPN is inside the wallet</span><span class="date">« <b>on:</b> today »</span></div>
-      <div class="inner">
-        <p class="lead">Your computer has an internet address, and every server you talk to sees it, like a return address on an envelope. This screen replaces it. A VPN is built into the app, so there is nothing to install and nothing to forget to switch on. If the VPN drops, the app stops talking instead of leaking.</p>
-        <h3>How to use it</h3>
-        <ol>
-          <li>Get a VPN subscription that offers <b>WireGuard</b> files. Mullvad, Proton, IVPN and AirVPN all do, for a few euros a month. Download one file from their site.</li>
-          <li>In the Network screen, paste the contents of that file and click <b>connect</b>.</li>
-          <li>Click <b>check exit IP</b>. The address shown is what every server now sees instead of yours.</li>
-          <li>Prefer Tor? Run Tor Browser, flip the switch to <b>Tor</b>, and the same traffic goes through Tor instead.</li>
-        </ol>
-        <p>What it covers: everything this app sends, including the Monero wallet's connection to its node, the price data, the swap services and the trading data. What it cannot cover: other programs, and the Phantom browser extension, which has its own connection. The screen says which is which.</p>
-        <div class="actions"><a class="btn sol" href="app.html?view=network">Run the browser checks</a><a class="btn grey" href="index.html#exposure">What this site sees about you</a></div>
-        <h3>Built-in WireGuard, technically</h3>
-        <p>WireGuard is implemented in userspace inside MONRIX: the protocol via boringtun, a TCP/IP stack via smoltcp, and a local connector that only MONRIX's own HTTP client can reach. Paste a standard WireGuard configuration from any provider and connect.</p>
-        <ul>
-          <li><b>Covers everything the app sends.</b> Solana RPC, Jupiter, GeckoTerminal, CoinGecko, all four swap providers, the Claude API, and the Monero daemon link. DNS is resolved inside the tunnel.</li>
-          <li><b>Fails closed.</b> No handshake, no requests. There is no fallback to the clear network for application traffic.</li>
-          <li><b>Proof on demand.</b> One button fetches your exit IP through the tunnel itself and shows it next to the handshake age and byte counters.</li>
-          <li><b>Works with any provider that exports WireGuard.</b> Mullvad, Proton, IVPN, AirVPN, Obscura's Mullvad exits, your own server.</li>
-          <li><b>Tested against a real peer.</b> The test suite brings up a WireGuard peer in-process and pushes a hostname lookup and 100 KB of TCP through the whole path before a build is considered good.</li>
-        </ul>
-        <h3>Or Tor</h3>
-        <p>The same single switch can point at a Tor SOCKS port (daemon on 9050, Tor Browser on 9150). The identical set of requests then goes through Tor, with the same fail-closed behaviour. check.torproject.org confirms the exit is a relay.</p>
-      </div>
-    </div>
+<div class="topic" id="topic">
+ <div class="catbg"><span>[NETWORK] The connection behind a trade</span><span class="pages">Network · [1]</span></div>
+ <div class="post" id="checks">
+  <div class="poster">
+   <div class="name op">SOLCOVE</div><div class="rank">Project notes</div>
+   <div class="stars" aria-hidden="true">★★★★★</div>
+   <div class="avatar"><img src="logo.png" alt="SOLCOVE" width="64" height="64"></div>
+   <span>Network</span><br><span>Pinned</span><br><br>
+   <a href="guide.html">Start here</a>
   </div>
-
-  <div class="post alt">
-    <div class="poster"><div class="name s">Network</div><div class="rank">Sr. Member</div><div class="stars s">★★★★</div><div class="avatar s">NET</div><span class="on">Online</span></div>
-    <div class="postarea">
-      <div class="phead"><span class="subject">Re: Network — technical details: scope, system tunnel, checks</span><span class="date">« <b>Reply #1</b> »</span></div>
-      <div class="inner">
-        <div class="quoteheader">Scope, stated plainly</div>
-        <div class="quote bad">The built-in VPN protects traffic that MONRIX itself generates. It cannot capture other programs, and it cannot capture a browser extension such as Phantom, which uses the browser's own network path. For whole-machine coverage MONRIX also controls the system tunnel below, and the interface shows which layer is protecting which traffic.</div>
-        <h3>System WireGuard</h3>
-        <ul>
-          <li>Import configs, bring tunnels up and down through the official binaries (needs Administrator on Windows), read live handshake and transfer counters.</li>
-          <li>Kill-switch state is inferred from the config and labelled as inferred. MONRIX writes no firewall rules.</li>
-        </ul>
-        <h3>Checks</h3>
-        <table class="spec">
-          <tr><td>Exit IP via tunnel</td><td>Fetched through the built-in tunnel's own connector, independent of any other setting.</td></tr>
-          <tr><td>Exit IP via app path</td><td>Whatever the app would use right now: VPN, Tor, or clear. Reports Tor-exit status.</td></tr>
-          <tr><td>Exit IP direct</td><td>Deliberately bypasses everything for comparison. Reveals your underlying address to the check service; the button says so.</td></tr>
-          <tr><td>DNS leak</td><td>Ten unique hostnames resolved through the operating-system resolver, then bash.ws reports which resolvers reached it.</td></tr>
-          <tr><td>WebRTC</td><td>In browser mode, a STUN candidate that differs from your HTTP address means WebRTC bypasses your proxy.</td></tr>
-        </table>
-      </div>
-    </div>
+  <div class="postarea">
+   <div class="phead"><span class="subject"><a href="#checks">What does a market request reveal?</a></span><span class="date">Connection guide · <a href="#checks">#1</a></span></div>
+   <div class="inner">
+<p>Before you connect a wallet, a market service can already receive a network request. It can see when the request arrived, which token was requested and the internet address it came from. The chain itself has no field for that address. The link is made by the service that handled the request.</p>
+<h3>Run the browser check</h3>
+<ol><li>Stop screen sharing if the result should stay private. Open the connection panel on the board index.</li><li>Select Check my connection. Wait for the web request and WebRTC result. These are separate tests and one can succeed while the other fails.</li><li>Compare the results with the network you expect to use. A provider name can belong to a hosting company, a carrier or a VPN exit.</li><li>Select Clear result to remove the information from the panel. Clearing the display cannot recall requests already sent.</li></ol>
+<div class="actions"><a class="btn sol" href="index.html#exposure">Open connection check</a><a class="btn grey" href="privacy.html#observers">See the observer table</a></div>
+<h3>How to read a result</h3>
+<div class="tblwrap"><table class="ft"><tr><th>Reading</th><th>Source</th><th>Interpretation</th></tr>
+<tr><td>Public address</td><td>ipify</td><td>The address visible to that web service at the time of the request.</td></tr>
+<tr><td>Provider and location</td><td>ipapi</td><td>A network registration and an approximate region. A mobile gateway may be far away.</td></tr>
+<tr><td>WebRTC candidate</td><td>Browser ICE discovery using a Google STUN service</td><td>A possible connection path. The browser may suppress some candidates.</td></tr>
+<tr><td>Unavailable</td><td>A failed or blocked request</td><td>No conclusion about privacy is possible from this result.</td></tr>
+</table></div>
+<div class="note">An address that matches your expectation is a useful check for this tab. Other software can use another network path. The test cannot certify a wallet extension or an external bridge.</div>
+   </div>
   </div>
+ </div>
+ <div class="post alt" id="scope">
+  <div class="poster">
+   <div class="name s">Network boundaries</div><div class="rank">Field guide</div>
+   <div class="stars" aria-hidden="true">★★★★</div>
+   <div class="avatar"><img src="logo.png" alt="SOLCOVE" width="64" height="64"></div>
+   <span>Network</span><br><span>Reply #1</span><br><br>
+   <a href="index.html">Board index</a>
+  </div>
+  <div class="postarea">
+   <div class="phead"><span class="subject"><a href="#scope">Re: How far does a tunnel reach?</a></span><span class="date">Network boundaries · <a href="#scope">#2</a></span></div>
+   <div class="inner">
+<p>A tunnel moves the point where your traffic exits onto the internet. That changes what a remote server sees. It also introduces a tunnel provider that handles part of the connection. You still need to know which requests actually travel through it.</p>
+<h3>Follow one session</h3>
+<div class="tblwrap"><table class="ft"><tr><th>Component</th><th>Possible path</th><th>Question to ask</th></tr>
+<tr><td>Price chart</td><td>Browser to a pool data service</td><td>Does this browser use the system route?</td></tr>
+<tr><td>Wallet extension</td><td>Extension to its own RPC provider</td><td>Does it follow the same proxy settings?</td></tr>
+<tr><td>Bridge</td><td>Separate website and service</td><td>What connections does the other site make?</td></tr>
+<tr><td>Local wallet</td><td>Wallet process to a remote node</td><td>Is that process covered by your configuration?</td></tr>
+</table></div>
+<h3>Browser, system and desktop</h3>
+<p>A normal web page cannot install a WireGuard interface, enforce a system-wide kill switch or direct another application through Tor. The SOLCOVE network board explains those boundaries. Any tunnel you already use is controlled separately by you.</p>
+<p>A desktop integration would need to check more than a single public IP. It would have to identify which services use the tunnel, show a clear failure state when it drops and avoid sending requests outside the selected route. Until those conditions can be demonstrated, do not assume a tunnel is active from a badge on a website.</p>
+<h3>If the readings disagree</h3>
+<p>Check whether you switched between Wi-Fi and mobile data, whether the browser is using a proxy, and whether IPv4 and IPv6 use the same route. A difference can have several explanations. Retry after the connection settles. If a test is blocked by a privacy extension, leave it blocked unless you understand the information it would send.</p>
+<p>A network filter does not change the public account, token amount or time in a finalized Solana transaction. Review <a href="privacy.html">the security board</a> for the other parts of the picture.</p>
+   </div>
+  </div>
+ </div>
 </div>
-
 <div id="ftr"></div>
 </div>
 </body>
