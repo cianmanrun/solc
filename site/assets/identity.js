@@ -31,7 +31,12 @@ export function watchIdentity(){
   const status=document.querySelector('[data-status]');
   const empty=status.textContent;
   let revision=0, mint='', timer, feedback, failures=0, pending=false;
+  const versionKey='solcove:seen-address-revision';
   function render(data){
+    let seen=0;
+    try{seen=Number(localStorage.getItem(versionKey));}catch{}
+    if(Number.isSafeInteger(seen)&&data.revision<seen)throw Error('Stale GitHub read');
+    if(data.revision>seen)try{localStorage.setItem(versionKey,String(data.revision));}catch{}
     if(data.revision<revision)return;
     if(data.revision===revision&&mint!==data.mint)throw Error('Conflicting update');
     if(data.revision===revision&&!failures)return;
@@ -60,7 +65,7 @@ export function watchIdentity(){
     feedback=setTimeout(()=>{copy.textContent='Copy CA'},1600);
   };
   // The public event stream can only request a fresh GitHub read. It never supplies an address.
-  let stream, requested=false, lastSignal=-Infinity, retry, backoff=2000;
+  let stream, queuedSignal, requested=false, lastSignal=-Infinity, retry, backoff=2000;
   async function poll(){
     clearTimeout(timer);
     if(document.hidden)return;
@@ -93,9 +98,13 @@ export function watchIdentity(){
       try{
         const hint=JSON.parse(e.data);
         if(hint.event!=='message'||!/^v[1-9][0-9]{0,14}$/.test(hint.message)||Number(hint.message.slice(1))<=revision)return;
-        if(performance.now()-lastSignal<3000)return;
-        lastSignal=performance.now();
-        poll();
+        if(queuedSignal)return;
+        queuedSignal=setTimeout(()=>{
+          queuedSignal=undefined;
+          if(Number(hint.message.slice(1))<=revision)return;
+          lastSignal=performance.now();
+          poll();
+        },Math.max(0,3000-(performance.now()-lastSignal)));
       }catch{}
     };
     source.onopen=()=>{
@@ -111,7 +120,7 @@ export function watchIdentity(){
     };
   }
   function stop(){
-    clearTimeout(timer);clearTimeout(retry);
+    clearTimeout(timer);clearTimeout(retry);clearTimeout(queuedSignal);queuedSignal=undefined;
     stream?.close();stream=undefined;
   }
   function resume(){
