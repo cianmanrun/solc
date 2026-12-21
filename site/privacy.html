@@ -36,6 +36,7 @@
   <div class="postarea">
    <div class="phead"><span class="subject"><a href="#adversaries">Start with the question you want to answer</a></span><span class="date">Threat model · <a href="#adversaries">#1</a></span></div>
    <div class="inner">
+<div class="actions"><a class="btn sol" href="app.html?view=activity">Open Activity »</a><a class="btn grey" href="app.html?view=activity">Check a receipt »</a></div>
 <p>Can someone see how much SOLC you bought? Can a quote service tell that you considered a larger order? Can anyone looking at your trading wallet infer what you keep for the long term? Each question has a different observer and a different source of information.</p>
 <h3>The short version</h3>
 <p>A Solana trade leaves a public record. Opening another wallet can make budgeting easier, but a transfer between two public accounts remains visible. A private destination can change what later observers see. It cannot remove records already held by an exchange or a network service.</p>
@@ -92,7 +93,7 @@
   <div class="postarea">
    <div class="phead"><span class="subject"><a href="#xmr-vs-zec">Re: Private receipts still have boundaries</a></span><span class="date">Treasury comparison · <a href="#xmr-vs-zec">#3</a></span></div>
    <div class="inner">
-<p>The treasury design considers Monero and shielded Zcash because they change what a public observer can see about a payment. Both use their own networks and wallet software. Neither changes the visibility of a SOLC trade that already settled on Solana.</p>
+<p>The treasury considers Monero and shielded Zcash because they change what a public observer can see about a payment. Both use their own networks and wallet software. Neither changes the visibility of a SOLC trade that already settled on Solana.</p>
 <h3>Compare the receiving side</h3>
 <div class="tblwrap"><table class="ft"><tr><th>Question</th><th>Monero</th><th>Zcash</th></tr>
 <tr><td>What does the receiving wallet do?</td><td>Scans outputs to identify payments it can receive.</td><td>Scans the relevant accounts and pools for incoming value.</td></tr>
@@ -133,8 +134,8 @@
 <h3>Before switching computers</h3>
 <p>Save important transaction signatures and order references in a protected place. Verify you can recover your separate wallet using its documented recovery procedure. Avoid pasting any wallet secret into a site to restore a watchlist. Once the new profile is ready, review old site connections in the wallet and remove the ones you no longer need.</p>
 <h3>Scope of this release</h3>
-<p>The public source contains browser assets and a local preview server. It has no hosted portfolio login or private wallet recovery service. The desktop treasury and automation descriptions are design notes. Treat any unsolicited message offering to activate these features with a seed phrase as unsafe.</p>
-<div class="actions"><a class="btn sol" href="download.html">Inspect the browser build</a><a class="btn grey" href="vault.html">Read the vault design</a></div>
+<p>The public source contains browser assets and a local preview server. It has no hosted portfolio login or private wallet recovery service. The local companion can read an existing wallet and request provider orders. Alerts run while the terminal is visible. Signing stays in your connected wallet. Treat any unsolicited message offering to activate these features with a seed phrase as unsafe.</p>
+<div class="actions"><a class="btn sol" href="download.html">Inspect the browser build</a><a class="btn grey" href="vault.html">Read the vault guide</a></div>
    </div>
   </div>
  </div>

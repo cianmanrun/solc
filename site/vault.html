@@ -6,9 +6,9 @@
   <meta name="color-scheme" content="dark">
   <meta name="theme-color" content="#103b2c">
   <title>SOLCOVE · Vault</title>
-  <meta name="description" content="Follow SOLC proceeds into a personal treasury design. Learn what a wallet can prove about Monero and shielded Zcash receipts.">
+  <meta name="description" content="Follow SOLC proceeds into a personal treasury. Learn what a wallet can prove about Monero and shielded Zcash receipts.">
   <meta property="og:title" content="SOLCOVE · Vault">
-  <meta property="og:description" content="Follow SOLC proceeds into a personal treasury design. Learn what a wallet can prove about Monero and shielded Zcash receipts.">
+  <meta property="og:description" content="Follow SOLC proceeds into a personal treasury. Learn what a wallet can prove about Monero and shielded Zcash receipts.">
   <meta property="og:site_name" content="SOLCOVE">
   <meta property="og:image" content="https://cianmanrun.github.io/solc/banner.png">
   <meta name="twitter:card" content="summary_large_image">
@@ -34,19 +34,23 @@
    <a href="guide.html">Start here</a>
   </div>
   <div class="postarea">
-   <div class="phead"><span class="subject"><a href="#overview">Separate the next trade from the money you keep</a></span><span class="date">Treasury design · <a href="#overview">#1</a></span></div>
+   <div class="phead"><span class="subject"><a href="#overview">Separate the next trade from the money you keep</a></span><span class="date">Treasury · <a href="#overview">#1</a></span></div>
    <div class="inner">
+<div class="actions"><a class="btn sol" href="app.html?view=vault">Open Vault »</a><a class="btn grey" href="app.html?view=activity">Check a receipt »</a></div>
 <p>A single wallet can be very convenient. It also makes the balance you hold for the future visible to every application you use for trading. The SOLCOVE design separates two jobs. One wallet serves an active market. The treasury holds assets you have deliberately taken out of that routine.</p>
+<h3>Read, simulate and approve</h3>
+<p>Paste a public wallet address to read SOL and the associated token accounts for SOLC and USDC. Classic is checked separately by genesis hash. A failed network read is shown as unavailable. To transfer, connect your wallet in Terminal and return to Vault. Check the full recipient, simulation result, account rent and fee, then approve in your wallet. Look up the signature in Activity before retrying a delayed payment.</p>
+<p>The encrypted address book stores receiving addresses and labels only. Use a unique passphrase and export a backup. The trading book and activity log are separate browser records and are not covered by that passphrase.</p>
 <h3>Draw the boundary first</h3>
 <div class="tblwrap"><table class="ft"><tr><th>Account</th><th>Purpose</th><th>What belongs here</th><th>Available today</th></tr>
 <tr><td>Trading wallet</td><td>Search, quote and sign on Solana</td><td>SOL for costs and the tokens you plan to trade</td><td>Connect a supported wallet</td></tr>
 <tr><td>Classic account</td><td>Use Classic applications and pay network fees</td><td>Native SOLC on Classic</td><td>Check the network separately</td></tr>
-<tr><td>Monero treasury</td><td>Receive a private asset after a separate exchange</td><td>XMR and its wallet records</td><td>Design guide below</td></tr>
-<tr><td>Zcash treasury</td><td>Track a shielded receipt separately from public funds</td><td>ZEC with a known receiving type</td><td>Design guide below</td></tr>
+<tr><td>Monero treasury</td><td>Receive a private asset after a separate exchange</td><td>XMR and its wallet records</td><td>Local wallet RPC</td></tr>
+<tr><td>Zcash treasury</td><td>Track a shielded receipt separately from public funds</td><td>ZEC with a known receiving type</td><td>Local wallet RPC</td></tr>
 </table></div>
 <h3>First session</h3>
 <ol><li>Pick the network and identify the wallet you actually control. Compare the full public address to the account shown in the terminal.</li><li>Write down the amount you intend to leave available for fees, then the maximum you want exposed to a single trade. Do the arithmetic in the asset you will actually spend.</li><li>Decide which funds can leave the trading wallet after the sale. Wait for finalization before calculating a surplus.</li><li>Check that the receiving wallet can recover its own history. A destination address alone is insufficient to restore access.</li></ol>
-<div class="note">The public site has no treasury deposit address and cannot restore wallet secrets. Any proposed private wallet integration would run outside this website.</div>
+<div class="note">The public site has no treasury deposit address and cannot restore wallet secrets. Use the local companion with an existing wallet RPC service to see private balances. The public site never asks for those credentials.</div>
 <div class="actions"><a class="btn sol" href="terminal.html">Trading wallet guide</a><a class="btn grey" href="#monero">Monero receipts</a><a class="btn gold" href="#zcash">Zcash receipts</a></div>
    </div>
   </div>
@@ -63,7 +67,7 @@
    <div class="phead"><span class="subject"><a href="#monero">Re: What counts as an XMR receipt?</a></span><span class="date">Monero · <a href="#monero">#2</a></span></div>
    <div class="inner">
 <p>In a public token transfer you can paste a receiving address into an explorer and inspect its balance. Monero uses a different model. A synced wallet examines transaction outputs to identify the ones it can receive. An explorer alone cannot reconstruct your balance from your published address.</p>
-<h3>Receiving workflow for the treasury design</h3>
+<h3>Receiving workflow</h3>
 <ol><li>Select a receiving account and label a new subaddress with a reference you will recognize later. Keep personal details out of the public order description.</li><li>Verify the address in the receiving wallet itself. Compare the whole address to the one shown by the exchange before accepting the order.</li><li>Wait for the wallet to catch up to the network. Check the incoming amount and confirmation status against the order record.</li><li>Distinguish funds the wallet has detected from funds that have unlocked and can be spent.</li></ol>
 <h3>Node and wallet</h3>
 <p>The node follows the chain. The wallet decides which outputs belong to it. A remote node may learn the network address and timing of a wallet sync. A local node changes that trust relationship and brings its own storage and maintenance costs.</p>
@@ -83,7 +87,7 @@
   <div class="postarea">
    <div class="phead"><span class="subject"><a href="#zcash">Re: A ZEC balance needs a receiving type</a></span><span class="date">Zcash · <a href="#zcash">#3</a></span></div>
    <div class="inner">
-<p>Zcash can carry public and shielded value. Two people holding the same unit of account can have very different exposure. A useful treasury view would tell you which pool received a payment and whether the provider could deliver to the intended receiver.</p>
+<p>Zcash can carry public and shielded value. Two people holding the same unit of account can have very different exposure. Inspect the balance of each pool in the local reader. Ask your provider whether it can deliver to the intended receiver.</p>
 <h3>Read the payment in layers</h3>
 <div class="tblwrap"><table class="ft"><tr><th>Record</th><th>What to confirm</th><th>Reason</th></tr>
 <tr><td>Address</td><td>Which receiver types the wallet offers</td><td>A unified address can represent more than one receiver.</td></tr>
@@ -117,7 +121,7 @@
 <tr><td>SOLC on Classic</td><td>All of it when sizing a Solana order</td><td>A separate balance until a bridge completes</td></tr>
 </table></div>
 <p>If a transaction is still unresolved, avoid counting its input twice. Read its status first. Wallet software can cache a balance, and a quick refresh may arrive before the network has settled the last swap.</p>
-<h3>What a personal vault would need</h3>
+<h3>Treasury checklist</h3>
 <ul><li>An independent recovery procedure for each wallet, tested before receiving significant funds.</li><li>An explicit approval screen for every proposed withdrawal, including the asset, amount, destination network and expected costs.</li><li>Clear separation between a local label, a public transaction and an exchange operator’s records.</li></ul>
 <div class="actions"><a class="btn sol" href="app.html">Inspect the market</a><a class="btn grey" href="privacy.html#disk">Local records</a><a class="btn gold" href="exchange.html#orders">Order receipts</a></div>
    </div>

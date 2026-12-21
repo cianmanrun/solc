@@ -19,8 +19,6 @@ for (const name of readdirSync(source).filter(n => n.endsWith('.html'))) {
 }
 for (const name of readdirSync(join(out, 'assets')).filter(n => n.endsWith('.js'))) {
   const path = join(out, 'assets', name);
-  // A visit to /solc/ should select Home just like /index.html.
-  const js = portable(readFileSync(path, 'utf8'))
-    .replace('d=location.pathname.replace(', 'd=(location.pathname.endsWith("/")?"index.html":location.pathname).replace(');
+  const js = portable(readFileSync(path, 'utf8'));
   writeFileSync(path, js);
 }

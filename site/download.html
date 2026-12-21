@@ -48,7 +48,7 @@
 <tr><td>.github/workflows/</td><td>Deployment configuration</td><td>Publish from the repository</td></tr>
 </table></div>
 <h3>What to expect</h3>
-<p>The terminal is distributed as compiled browser assets alongside readable board scripts. This archive does not include a native wallet implementation, a desktop installer or a private key service. Do not run a purported SOLCOVE installer from a message or advertisement.</p>
+<p>The terminal includes a bundled interface and editable wallet, exchange, rules and receipt modules in src/. This archive does not include a native wallet implementation, a desktop installer or a private key service. Do not run a purported SOLCOVE installer from a message or advertisement.</p>
    </div>
   </div>
  </div>
@@ -63,14 +63,22 @@
   <div class="postarea">
    <div class="phead"><span class="subject"><a href="#build">Re: Preview the same pages from source</a></span><span class="date">Build notes · <a href="#build">#2</a></span></div>
    <div class="inner">
-<p>Use a current Node.js LTS release. Git is optional if you downloaded the archive. Extract it into a new folder and open a terminal where <code>package.json</code> is located. The preview server uses built-in Node modules and does not need a database or a secret configuration file.</p>
+<p>Use Node.js 24 LTS. Git is optional if you downloaded the archive. Extract it into a new folder and open a terminal where <code>package.json</code> is located. The preview server uses built-in Node modules and does not need a database or a secret configuration file.</p>
 <h3>Start from Git</h3>
 <div class="code">git clone https://github.com/cianmanrun/solc.git<br>cd solc<br>node scripts/server.mjs</div>
 <p>If you used the ZIP, start at the last line. Open <code>http://127.0.0.1:4391/</code> in your browser. The server listens only on the local computer. Press Ctrl+C in the shell to stop it. Set <code>SOLCOVE_PORT</code> to another free port if necessary.</p>
 <h3>Check the copy</h3>
 <ol><li>Open the index and follow Guide, Terminal and Security. Check the address bar to make sure the local origin is still selected.</li><li>Open the market without a connected wallet. Search using the full SOLC mint and compare it with the token page.</li><li>Inspect outgoing requests in the browser. Market providers and wallet endpoints are still remote even when the page files are local.</li><li>Check the source revision with <code>git rev-parse HEAD</code>. Save that value alongside any audit notes.</li></ol>
+<h3 id="companion">Local companion · optional services</h3>
+<p>Run the browser copy at <code>http://127.0.0.1:4391/</code> on your own computer. The companion only serves that loopback address. The public website cannot connect to a local wallet through it. Use an isolated browser profile and a trusted computer.</p>
+<p>Set credentials in the environment of the Node process before starting it. Never place credentials in the public site, a URL, a support request or a Git commit. Restart after a change. Only enable the services you actually use.</p>
+<ul><li>For Monero, open an existing restricted wallet RPC on loopback. Set <code>XMR_RPC_LOGIN</code> to its username and password separated by a colon. Use <code>XMR_RPC_PORT</code> for a port other than 18083.</li>
+<li>For Zcash, open an existing zcashd account and set <code>ZEC_RPC_LOGIN</code> in the same format. The default port is 8232. Set <code>ZEC_RPC_PORT</code> to change it. Both readers require curl. In Vault, choose a currency and account index, then select Read wallet.</li>
+<li>Set <code>CHANGENOW_API_KEY</code> to use your own ChangeNOW account on the local copy. Get a fresh estimate in Exchange, check the recipient and refund wallet and review the disclosure. Order creation does not pay a deposit. Look up the ID before retrying a request that timed out.</li></ul>
+<p>Local endpoint checks read WireGuard interface names and the last handshake through the installed wg tool. The Tor exit check uses port 9050 by default. Set <code>SOLCOVE_TOR_PORT</code> to 9150 for a compatible local listener. These checks never reroute other requests.</p>
+<p>Wallet balances and incoming details appear on your screen. The companion cannot sign withdrawals. Protect the machine, stop the process after use and back up wallets separately from the encrypted address book.</p>
 <h3>Prepare a Pages build</h3>
-<p>Edit the public files at the repository root. Run <code>npm run mirror</code> to refresh the copy served from <code>site/</code>. Run <code>node scripts/build-pages.mjs</code> to create the static <code>_pages/</code> output. The Pages workflow publishes those files without the preview scripts or local test reports.</p>
+<p>Edit the public files at the repository root. Run <code>npm ci</code>, then <code>npm test</code> and <code>npm run build</code> to update the browser bundle, synchronize <code>site/</code> and create the static <code>_pages/</code> output. The Pages workflow publishes those files without the preview scripts or local test reports.</p>
    </div>
   </div>
  </div>

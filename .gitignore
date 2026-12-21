@@ -1,0 +1,12 @@
+node_modules/
+_pages/
+__pycache__/
+.env
+.env.*
+!.env.example
+*.log
+*.pem
+*.key
+*.wallet
+qa-libs/
+qa-py/

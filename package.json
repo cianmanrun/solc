@@ -3,6 +3,17 @@
   "private": true,
   "scripts": {
     "mirror": "node scripts/mirror.mjs",
-    "start": "node scripts/server.mjs"
+    "start": "node scripts/server.mjs",
+    "bundle": "esbuild src/workspace.jsx --bundle --format=esm --platform=browser --target=es2022 --minify --outfile=assets/workspace.js",
+    "build": "npm run bundle && npm run mirror && node scripts/build-pages.mjs",
+    "test": "node --test tests/*.test.mjs"
+  },
+  "devDependencies": {
+    "esbuild": "0.28.2"
+  },
+  "dependencies": {
+    "@solana-program/system": "0.16.0",
+    "@solana-program/token": "0.19.0",
+    "@solana/kit": "8.7.0"
   }
 }

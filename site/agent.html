@@ -6,9 +6,9 @@
   <meta name="color-scheme" content="dark">
   <meta name="theme-color" content="#103b2c">
   <title>SOLCOVE · Agent</title>
-  <meta name="description" content="Work through a proposed treasury rule for SOLC trades. Check realized results, reserves and the limits of automatic decisions.">
+  <meta name="description" content="Apply a reserve rule for SOLC trades. Check realized results, reserves and the limits of automatic decisions.">
   <meta property="og:title" content="SOLCOVE · Agent">
-  <meta property="og:description" content="Work through a proposed treasury rule for SOLC trades. Check realized results, reserves and the limits of automatic decisions.">
+  <meta property="og:description" content="Apply a reserve rule for SOLC trades. Check realized results, reserves and the limits of automatic decisions.">
   <meta property="og:site_name" content="SOLCOVE">
   <meta property="og:image" content="https://cianmanrun.github.io/solc/banner.png">
   <meta name="twitter:card" content="summary_large_image">
@@ -34,9 +34,13 @@
    <a href="guide.html">Start here</a>
   </div>
   <div class="postarea">
-   <div class="phead"><span class="subject"><a href="#rules">A rule should be easy to check on paper</a></span><span class="date">Rule design · <a href="#rules">#1</a></span></div>
+   <div class="phead"><span class="subject"><a href="#rules">A rule should be easy to check on paper</a></span><span class="date">Operating rules · <a href="#rules">#1</a></span></div>
    <div class="inner">
+<div class="actions"><a class="btn sol" href="app.html?view=agent">Open Agent »</a><a class="btn grey" href="app.html?view=activity">Check a receipt »</a></div>
 <p>Imagine you want to move part of a profitable SOLC sale into savings. An alert based on the current price cannot tell whether you actually sold, what the position cost or how much SOL the next trade needs. Start with a settled receipt and write down a rule you can audit.</p>
+<h3>Use your own receipts</h3>
+<p>Connect in Terminal, then open Agent. Enter the finalized sale signature and the cost in SOL of the units sold. SOLCOVE checks the signer, fee payer, Jupiter program and change in both balances. It applies your selected percentage to positive gains and caps the result at the amount above your reserve. Review rent and any unrelated transfers in the same transaction. A proposal does not sign or send anything.</p>
+<p>Price alerts use Jupiter readings every 30 seconds while this tab is visible. An armed rule fires on the first matching price, appears in Activity and stays paused until you rearm it. Closing the tab stops monitoring.</p>
 <h3>The inputs</h3>
 <div class="tblwrap"><table class="ft"><tr><th>Field</th><th>How to obtain it</th><th>When to pause</th></tr>
 <tr><td>Sale proceeds</td><td>Final token movements in the confirmed order</td><td>Transaction still pending or failed</td></tr>
@@ -49,7 +53,7 @@
 <p>Suppose a sale returns 1.20 SOL, the units sold cost 1.00 SOL and separate costs total 0.02 SOL. The realized gain is 0.18 SOL. A rule that sets aside one quarter of the gain proposes 0.045 SOL.</p>
 <p>Now suppose the wallet holds 0.32 SOL after the sale and the owner wants to leave 0.30 SOL available. Only 0.02 SOL is spare. The lower number wins. If a route needs a larger minimum deposit, the proposed action should wait.</p>
 <div class="code">realized = 1.20 − 1.00 − 0.02 = 0.18 SOL<br>share = 0.18 × 25% = 0.045 SOL<br>spare = 0.32 − 0.30 = 0.02 SOL<br>proposal = min(share, spare) = 0.02 SOL</div>
-<div class="note">This is a calculation example. No balance was queried and no transfer is scheduled. The agent board documents a proposed approval flow.</div>
+<div class="note">This is a calculation example. No balance was queried and no transfer is scheduled. Open Agent to apply your own percentages to an actual finalized sale. The wallet must approve any transfer.</div>
    </div>
   </div>
  </div>
@@ -62,7 +66,7 @@
    <a href="index.html">Board index</a>
   </div>
   <div class="postarea">
-   <div class="phead"><span class="subject"><a href="#review">Re: What the proposal would have to show</a></span><span class="date">Review checklist · <a href="#review">#2</a></span></div>
+   <div class="phead"><span class="subject"><a href="#review">Re: Check a proposal before signing</a></span><span class="date">Review checklist · <a href="#review">#2</a></span></div>
    <div class="inner">
 <p>If you write “keep a quarter of my profits”, three questions remain. Which trades count? Which costs have already been deducted? Which wallet receives the funds? The rule should stay inactive until each question has one clear answer.</p>
 <h3>From sentence to approval</h3>

@@ -36,6 +36,7 @@
   <div class="postarea">
    <div class="phead"><span class="subject"><a href="#routes">Pick the destination before choosing a route</a></span><span class="date">Route guide · <a href="#routes">#1</a></span></div>
    <div class="inner">
+<div class="actions"><a class="btn sol" href="app.html?view=exchange">Open Exchange »</a><a class="btn grey" href="app.html?view=activity">Check a receipt »</a></div>
 <p>If your goal is to trade SOLC, a swap is enough. If your goal is to use SOLC on Solana Classic, a swap is only the first part of the trip. If you want to hold a different asset, check who will deliver it and where you can receive it.</p>
 <div class="tblwrap"><table class="ft"><tr><th>Goal</th><th>Start and end</th><th>Who coordinates it</th><th>Proof</th></tr>
 <tr><td>Buy or sell SOLC</td><td>SOL and SOLC on Solana</td><td>Jupiter route reviewed in your wallet</td><td>One successful Solana transaction</td></tr>
@@ -50,7 +51,7 @@
 <p>Imagine a transfer of 2.5 SOLC with fees set aside for this example. An account entry with six decimals expresses that amount as 2,500,000 base units. An entry with nine decimals expresses it as 2,500,000,000. The second integer is a thousand times larger, yet the human amount is identical. Divide each raw value by ten raised to its own decimal count before comparing the two sides.</p>
 <p>Now account for any fee quoted by the bridge. Write down which side pays it and in which asset. A SOL network charge and a deduction in SOLC are different entries. Subtracting one from the other without converting units can make a correct delivery look short.</p>
 <h3>Treasury exchange</h3>
-<p>The proposed desktop flow would request a quote for a supported pair, show the provider’s terms, then ask you to confirm the deposit. The browser build does not accept deposits or process cross-chain orders.</p>
+<p>Exchange reads live floating estimates and minimums from ChangeNOW for SOL to XMR or ZEC. Review the pair with the provider before sending funds. On a local copy, you can use your own ChangeNOW API account to request deposit instructions and check an order by ID. The provider handles settlement.</p>
 <div class="actions"><a class="btn sol" href="app.html">Open market</a><a class="btn grey" href="https://solanaclassic.io/bridge">Visit Classic bridge</a><a class="btn gold" href="vault.html">Receiving wallets</a></div>
    </div>
   </div>
