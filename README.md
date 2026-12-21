@@ -53,4 +53,4 @@ Run the following from a trusted checkout with GitHub CLI authenticated to an ac
 - Clear to TBA with `node scripts/publish-ca.mjs --clear`.
 - Test propagation without changing the address with `node scripts/publish-ca.mjs --probe`.
 
-The publisher checks address formatting, rejects the SOLC market mint, uses the previous file SHA for concurrent write protection and verifies delivery independently. It does not establish mint ownership. After an update, check the live address in a browser. Network delays can affect propagation.
+The publisher checks address formatting, rejects the SOLC market mint, uses the previous file SHA for concurrent write protection and verifies delivery independently. It does not establish mint ownership. After an update, check the live address in a browser. The publisher requests jsDelivr cache invalidation and checks the public result. Visible tabs poll every 1.5 seconds under normal conditions. Network delays, cache invalidation limits and edge caches can affect propagation. If delivery is delayed, check the committed revision before retrying.

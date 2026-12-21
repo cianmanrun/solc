@@ -1,5 +1,5 @@
 // The publisher writes one file on a separate branch. The site only performs public reads.
-export const feed='https://raw.githubusercontent.com/cianmanrun/solc/solcove-live/identity.json';
+export const feed='https://cdn.jsdelivr.net/gh/cianmanrun/solc@solcove-live/identity.json';
 export const marketMint='9Dhqtqn6CbMobNBcEZVDD6MUNJjsxdx4RNrtKWAUSoLC';
 export function validMint(value){
   if(typeof value!=='string'||value===marketMint||value==='1'.repeat(32)||!/^[1-9A-HJ-NP-Za-km-z]{32,44}$/.test(value))return false;
@@ -52,7 +52,7 @@ export function watchIdentity(){
     pending=true;
     const start=performance.now();
     try{
-      const res=await fetch(feed+'?t='+Math.floor(Date.now()/1000),{
+      const res=await fetch(feed,{
         cache:'no-store',credentials:'omit',referrerPolicy:'no-referrer',redirect:'error',signal:AbortSignal.timeout(6000)
       });
       if(!res.ok)throw Error('Feed unavailable');

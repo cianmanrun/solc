@@ -30,9 +30,15 @@ const result=api(['--method','PUT',path,'--input','-'],{
   sha:file.sha,branch
 });
 console.log('Committed',result.commit.sha,'revision',data.revision,'in',Date.now()-start,'ms');
-while(Date.now()-start<30000){
+try {
+  const purge=await fetch(feed.replace('https://cdn.','https://purge.'),{signal:AbortSignal.timeout(8000)});
+  const report=await purge.json();
+  const entry=report.paths?.[new URL(feed).pathname];
+  console.log('Refresh',report.status,entry?.throttled?'throttled':'requested',Date.now()-start,'ms');
+} catch { console.warn('Refresh request was not confirmed. Checking the live copy.'); }
+while(Date.now()-start<22000){
   try{
-    const res=await fetch(feed+'?check='+Date.now(),{cache:'no-store',signal:AbortSignal.timeout(4000)});
+    const res=await fetch(feed,{cache:'no-store',signal:AbortSignal.timeout(4000)});
     const live=await res.json();
     if(res.ok&&live.revision===data.revision&&live.mint===mint){
       console.log('Public feed verified in',Date.now()-start,'ms:',mint||'TBA');

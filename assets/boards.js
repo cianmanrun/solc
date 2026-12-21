@@ -1,4 +1,4 @@
-import {watchIdentity,marketMint} from './identity.js';
+import {watchIdentity,marketMint} from './identity.js?v=live2';
 export {marketMint};
 const identity={x:""};
 const utcClock=new Intl.DateTimeFormat('en-US',{timeZone:'UTC',month:'long',day:'2-digit',year:'numeric',hour:'2-digit',minute:'2-digit',second:'2-digit',hourCycle:'h23'});

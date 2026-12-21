@@ -14,7 +14,7 @@ try:
    ctx=b.new_context(viewport={'width':width,'height':880},timezone_id=zone,permissions=['clipboard-read','clipboard-write'])
    p=ctx.new_page()
    feed=dict(schema=1,revision=1,mint='')
-   p.route('https://raw.githubusercontent.com/cianmanrun/solc/solcove-live/*',lambda r:r.fulfill(json=feed,headers={'Access-Control-Allow-Origin':'*'}))
+   p.route('https://cdn.jsdelivr.net/gh/cianmanrun/solc@solcove-live/*',lambda r:r.fulfill(json=feed,headers={'Access-Control-Allow-Origin':'*'}))
    p.goto(base,wait_until='domcontentloaded')
    ca=p.locator('#ca')
    copy=p.locator('[data-copy]')
