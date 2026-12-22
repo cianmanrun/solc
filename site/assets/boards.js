@@ -1,6 +1,6 @@
 import {watchIdentity,marketMint} from './identity.js?v=live3';
 export {marketMint};
-const identity={x:""};
+const xProfile='https://x.com/solcoveapp';
 const utcClock=new Intl.DateTimeFormat('en-US',{timeZone:'UTC',month:'long',day:'2-digit',year:'numeric',hour:'2-digit',minute:'2-digit',second:'2-digit',hourCycle:'h23'});
 function clockText(){return utcClock.format(new Date())+' UTC';}
 const s={SOLC:{light:"#9be7bb"},SOL:{light:"#f9f4e6"},XMR:{light:"#aed5bd"},ZEC:{light:"#e9dcb8"}},h=[["terminal.html","Terminal"],["vault.html","Vault"],["exchange.html","Exchange"],["agent.html","Agent"],["network.html","Network"],["privacy.html","Security"],["download.html","Download"]],u={"guide.html":["Getting started","Beginner's guide"],"terminal.html":["Trading (public ledger)","Terminal"],"vault.html":["Treasury","Vault"],"exchange.html":["Treasury","Exchange"],"agent.html":["Treasury","Agent"],"network.html":["Infrastructure","Network"],"privacy.html":["Infrastructure","Security and threat model"],"download.html":["Infrastructure","Download and build"]},d=location.pathname.split("/").pop()||"index",l=d.endsWith(".html")?d:d+".html";
@@ -16,7 +16,7 @@ var g;(g=document.getElementById("hdr"))==null||g.insertAdjacentHTML("afterbegin
     <a href="guide.html" class="${l==="guide.html"?"active":""}">Guide</a>
     ${h.map(([e,t])=>`<a href="${e}" class="${e===l?"active":""}">${t}</a>`).join("")}
     <span class="right">
-      <a class="social" aria-disabled="true" target="_blank" rel="noopener noreferrer" title="SOLCOVE on X · TBA" aria-label="SOLCOVE on X · TBA"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg></a>
+      <a class="social" href="${xProfile}" target="_blank" rel="noopener noreferrer" title="SOLCOVE on X (@solcoveapp)" aria-label="SOLCOVE on X (@solcoveapp)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg></a>
       <a class="open" href="app.html">Open terminal »</a>
     </span>
   </div>
@@ -28,15 +28,8 @@ var g;(g=document.getElementById("hdr"))==null||g.insertAdjacentHTML("afterbegin
     </span>
     <span>Independent of Solana Classic. Keys 1–7 switch boards, 0 returns home.</span>
   </div>`);
-const social = document.querySelector('#tabs .social');
-if (identity.x) {
-  social.href = identity.x;
-  social.removeAttribute('aria-disabled');
-  social.title = 'SOLCOVE on X';
-  social.setAttribute('aria-label',social.title);
-  const badge = document.querySelector('[data-x-status]');
-  if(badge) badge.replaceChildren(Object.assign(document.createElement('a'),{href:identity.x,textContent:'X · SOLCOVE'}));
-}
+const profileLink=document.querySelector('[data-x-status]');
+if(profileLink)profileLink.href=xProfile;
 watchIdentity();
 addEventListener('keydown', e=>{
   if(e.metaKey||e.ctrlKey||e.altKey||e.target.closest('textarea,input,select,[contenteditable]')) return;

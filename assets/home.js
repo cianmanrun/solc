@@ -1,4 +1,4 @@
-import {usd,readJSON} from './boards.js?v=utc-live3';
+import {usd,readJSON} from './boards.js?v=solcove-x1';
 import {V as createChart} from './lightweight-charts.production-B1zPbcNc.js';
 import {p as lookup,w as webRTC} from './leaks-ByV4Hvpl.js';
 const id=k=>document.getElementById(k);
